@@ -1,0 +1,15 @@
+@use '../abstracts/variables';
+
+h1,h2,h3,h4,h5,h6{
+  font-family:var(--font-heading);
+  font-weight:400;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--color-black);
+}
+
+.elegant-text{
+  font-family:var(--font-accent);
+  font-style:italic;
+  text-transform:none;
+}

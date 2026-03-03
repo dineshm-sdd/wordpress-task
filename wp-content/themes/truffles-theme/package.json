@@ -1,0 +1,35 @@
+{
+  "name": "truffles-theme",
+  "version": "1.0.0",
+  "description": "Truffles Aesthetics Custom WP Theme",
+  "main": "index.js",
+  "scripts": {
+    "tailwind:dev": "npx tailwindcss -i ./assets/css/tailwind.css -o ./assets/css/tailwind-output.css --watch",
+    "tailwind:build": "npx tailwindcss -i ./assets/css/tailwind.css -o ./assets/css/tailwind-output.css --minify",
+    "sass": "sass assets/scss/main.scss assets/css/main.css --watch",
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "autoprefixer": "^10.4.27",
+    "postcss": "^8.5.6",
+    "sass": "^1.97.3",
+    "tailwindcss": "^3.4.17",
+    "vite": "^7.3.1"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "chokidar": "^4.0.3",
+    "detect-libc": "^2.1.2",
+    "immutable": "^5.1.4",
+    "is-extglob": "^2.1.1",
+    "is-glob": "^4.0.3",
+    "node-addon-api": "^7.1.1",
+    "picomatch": "^4.0.3",
+    "readdirp": "^4.1.2",
+    "source-map-js": "^1.2.1"
+  }
+}

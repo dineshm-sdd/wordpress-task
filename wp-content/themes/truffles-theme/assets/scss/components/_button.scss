@@ -1,0 +1,83 @@
+
+@use "../abstracts/variables";
+
+
+/* =========================
+   BUTTON BASE
+========================= */
+
+.btn {
+  --bg-color: var(--c-gray);
+  --text-color: var(--c-white);
+  --border-color: var(--c-gray);
+
+  display: inline-block;
+  padding: 1em;
+  font-family: var(--f-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 50px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-color);
+  color: var(--text-color);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  width: fit-content;
+  line-height: 1;
+
+  &:hover {
+    --bg-color: var(--c-dark-gray);
+    --border-color: var(--c-dark-gray);
+  }
+
+  /* =========================
+     MODIFIERS (ONLY FOR .btn)
+  ========================== */
+
+  &--primary {
+    --bg-color: var(--color-primary);
+    --border-color: var(--color-primary);
+    --text-color: #fff;
+
+    &:hover {
+      --bg-color: var(--color-dark);
+      --border-color: var(--color-dark);
+    }
+  }
+
+  &--outline {
+    --bg-color: transparent;
+    --text-color: var(--color-primary);
+    --border-color: var(--color-primary);
+    padding: 12px 15px;
+
+    &:hover {
+      --bg-color: var(--color-primary);
+      --text-color: #fff;
+    }
+  }
+
+  &--inverted {
+    --bg-color: #fff;
+    --text-color: #000;
+    --border-color: #fff;
+
+    &:hover {
+      opacity: 0.85;
+    }
+  }
+}
+
+/* =========================
+   Apply .btn styles to WP elements
+========================= */
+
+.wp-block-search__button,
+input[type="submit"],
+button.btn--search {
+  @extend .btn;
+}

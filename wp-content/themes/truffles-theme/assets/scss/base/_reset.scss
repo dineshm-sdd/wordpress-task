@@ -1,0 +1,99 @@
+@use "../abstracts/variables";
+
+
+/* =========================
+   RESET
+========================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================
+   BASE ELEMENTS
+========================= */
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+ul,
+p {
+  font-family: var(--f-primary);
+  font-size: var(--body-copy);
+  color: var(--text-color);
+  line-height: 1.8;
+}
+
+p {
+  font-weight: 300;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+ul {
+  list-style-position: inside;
+
+  li {
+    list-style-type: disc;
+    list-style-position: inside;
+    margin-bottom: 10px;
+  }
+}
+
+/* =========================
+   LINKS
+========================= */
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease;
+
+  &:not(.btn) {
+    color: var(--text-color);
+
+    &:visited,
+    &:active {
+      color: var(--text-color);
+    }
+  }
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+.sr-only {
+  border: 0 !important;
+  clip: rect(1px, 1px, 1px, 1px) !important;
+  clip-path: inset(50%) !important;
+  -webkit-clip-path: inset(50%) !important;
+  height: 1px !important;
+  width: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  position: absolute !important;
+  white-space: nowrap !important;
+}
+
+
+/* =========================
+   UTILITIES
+========================= */
+
+:target {
+  scroll-margin-top: 8rem;
+}

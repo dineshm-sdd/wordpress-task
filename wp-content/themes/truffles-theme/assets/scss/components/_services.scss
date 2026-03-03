@@ -1,0 +1,25 @@
+.services-section{
+  background:var(--color-light);
+}
+
+.service-card{
+  position:relative;
+  overflow:hidden;
+  height:400px;
+  display:flex;
+  align-items:flex-end;
+  padding:40px;
+  background:#fff;
+  box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+.service-card-bg{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  transition:.6s ease;
+}
+
+.service-card:hover .service-card-bg{
+  transform:scale(1.1);
+}

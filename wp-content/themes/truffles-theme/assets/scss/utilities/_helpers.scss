@@ -1,0 +1,89 @@
+@use "../abstracts/variables";
+
+
+
+
+.menu-toggle {
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    color: var(--c-white);
+    font-size: .8rem;
+
+    svg {
+        max-width: 100%;
+        max-height: 100%;
+        transition: fill .2s ease-in-out;
+        fill: currentColor;
+        max-width: 25px;
+        margin-left: 8px;
+
+        rect {
+            transition: all .3s ease-in-out;
+            color: var(--text-color);
+
+            &:first-of-type {
+                transform: translateY(1px);
+            }
+
+            &:nth-of-type(2) {
+                transform: translateY(5.5px);
+            }
+
+            &:last-of-type {
+                transform: translateY(10px);
+            }
+        }
+    }
+
+    &.active {
+        color: var(--c-black);
+            svg {
+                max-width: 35px;
+                rect{
+                color: var(--c-black);
+                }
+                rect:first-child {
+                    transform: rotate(45deg) translateY(0);
+                }
+
+                rect:nth-child(2) {
+                    transform: scale(0);
+                }
+
+                rect:last-child {
+                    transform: rotate(-45deg) translateY(-68.5px);
+                    transform-origin: right;
+                }
+            }
+        }
+}
+
+    @media (max-width:992px) {
+        .grid-4 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width:768px) {
+
+        .grid-2,
+        .grid-3 {
+            grid-template-columns: 1fr;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+        }
+
+        .header__container {
+            grid-template-columns: 1fr 2fr;
+        }
+
+        .header__container__info ul,
+        .header__container__links ul {
+            display: none;
+        }
+    }

@@ -1,0 +1,16 @@
+@use '../abstracts/variables';
+
+.container{
+  max-width:var(--container-width);
+  margin:0 auto;
+  width:calc(100% - var(--container-padding-lr)*2);
+}
+
+.container--full-width-padding{
+  max-width: 100%;
+}
+
+.grid{display:grid;gap:30px;}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}

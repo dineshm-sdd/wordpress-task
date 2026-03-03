@@ -1,0 +1,162 @@
+
+$sizes: (
+    0: 0,
+    xs: 4rem,
+    sm: 6rem,
+    md-sm: 8rem,
+    md: 10rem,
+    lg: 16rem,
+    xl: 20rem
+);
+
+
+/* =========================
+   FONT UTILITIES
+========================= */
+
+.font-primary {
+  font-family: var(--f-primary);
+}
+
+.font-secondary {
+  font-family: var(--f-secondary);
+}
+
+.font-tertiary {
+  font-family: var(--f-tertiary);
+}
+
+/* =========================
+   WEIGHT UTILITIES
+========================= */
+
+.fw-100 { font-weight: 100; }
+.fw-200 { font-weight: 200; }
+.fw-300 { font-weight: 300; }
+.fw-400 { font-weight: 400; }
+.fw-500 { font-weight: 500; }
+.fw-600 { font-weight: 600; }
+.fw-700 { font-weight: 700; }
+.fw-800 { font-weight: 800; }
+.fw-900 { font-weight: 900; }
+
+
+:root {
+
+  /* Brand Colors */
+  --color-primary:#C5A059;
+  --color-dark:#5A6066;
+  --color-black:#2C3033;
+  --color-light:#F9F9F9;
+  --color-white:#FFFFFF;
+  --color-text:#5A6066;
+  --color-text-light:#8E9499;
+
+  /* Legacy */
+  --c-white:#FFFFFF;
+  --c-black:#2C3033;
+  --c-gray:#5A6066;
+  --c-dark-gray:#3e4347;
+  --c-ultra-light-gray:#eaeaea;
+  --c-tan:#C5A059;
+
+  /* Typography */
+  --font-heading:'Playfair Display', serif;
+  --font-body:'Montserrat', sans-serif;
+  --font-accent:'Playfair Display', serif;
+  --body-copy: 1rem;
+
+  --f-primary: "Montserrat", sans-serif;
+  --f-secondary: "Playfair Display", serif;
+  --f-tertiary: "Inter", sans-serif;
+
+  /* Layout */
+  --container-width:1400px;
+  --container-padding-lr:20px;
+  --section-padding:100px 20px;
+
+
+  --black-color: #2c3033;
+
+
+
+   /*========
+    COLORS
+    ========*/
+    --c-white: #ffffff;
+    --c-offwhite: #F6F5FB;
+    --c-black: #000000;
+    --c-ultra-light-gray: #ececec;
+    --c-ultra-dark-gray: #dcdcdc;
+    --c-light-gray: #8F8F8F;
+    --c-dark-gray: #464C4E;
+    --c-gray: #686F77;
+    --c-tan: #d9b6a3;
+    --c-tan-hover: #b38f7c;
+    --c-accent: var(--c-tan-hover);
+
+    --c-primary: var(--c-black);
+    --c-secondary: var(--c-light-gray);
+    --c-light: var(--c-white);
+    --c-dark: var(--c-black);
+    --text-color: var(--c-black);
+    --text-color-inverted: var(--c-white);
+
+    /*========
+    LAYOUT
+    ========*/
+    --container-width-xs: 480px;
+    --container-width-sm: 768px;
+    --container-width-md: 960px;
+    --container-width: 1200px; // default
+    --container-width-lg: 1400px;
+    --container-width-xl: 1700px;
+    --container-width-full: 100%;
+    --container-padding-lr: 30px; // mobile left/right padding
+
+    @each $size, $value in $sizes {
+      --mt-#{$size}: #{$value};
+      --mb-#{$size}: #{$value};
+      --ml-#{$size}: #{$value};
+      --mr-#{$size}: #{$value};
+      --pt-#{$size}: #{$value};
+      --pb-#{$size}: #{$value};
+      --pl-#{$size}: #{$value};
+      --pr-#{$size}: #{$value};
+    }
+}
+
+
+@each $size, $value in $sizes {
+    .mt-#{$size} {
+        margin-top: $value;
+    }
+    
+    .mb-#{$size} {
+        margin-bottom: $value;
+    }
+
+    .ml-#{$size} {
+        margin-left: $value;
+    }
+
+    .mr-#{$size} {
+        margin-right: $value;
+    }
+
+    .pt-#{$size} {
+        padding-top: $value;
+    }
+
+    .pb-#{$size} {
+        padding-bottom: $value;
+    }
+
+    .pl-#{$size} {
+        padding-left: $value;
+    }
+
+    .pr-#{$size} {
+        padding-right: $value;
+    }
+}

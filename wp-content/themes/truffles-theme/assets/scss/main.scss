@@ -1,0 +1,17 @@
+/* Theme Name: Truffles Aesthetics */
+
+@use "./abstracts/index";
+@use "./base/reset";
+@use "./base/base";
+@use "./base/typography";
+
+@use "./layout/grid";
+@use "./layout/header";
+@use "./layout/footer";
+
+@use "./components/button";
+@use "./components/hero";
+@use "./components/services";
+
+@use "./utilities/animations";
+@use "./utilities/helpers";
