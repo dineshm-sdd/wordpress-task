@@ -1,6 +1,4 @@
-@import 'variables';
-
-
+@use '../abstracts' as *;
 
 .btn {
     display: inline-block;
@@ -73,7 +71,201 @@
 }
 
 
-.procedure-cost{
-        padding-top: 12rem;
-        overflow: hidden;
+/* ======================
+     DELAYS
+  ====================== */
+
+  .delay-2 {
+    transition-delay: 0;
+
+    &.in-view {
+      transition-delay: .2s;
+    }
+  }
+
+  .delay-4 {
+    transition-delay: 0;
+
+    &.in-view {
+      transition-delay: .4s;
+    }
+  }
+
+  .delay-6 {
+    transition-delay: 0;
+
+    &.in-view {
+      transition-delay: calc(6 * .1s);
+    }
+  }
+
+  .delay-8 {
+    transition-delay: 0;
+
+    &.in-view {
+      transition-delay: .8s;
+    }
+  }
+
+  /* ======================
+     PROCEDURE COST SECTION
+  ====================== */
+
+  .procedure-cost {
+    overflow: hidden;
+
+    .container {
+      display: grid;
+      grid-template-columns: 1.5fr 1.5fr 1fr;
+      gap: 2em 10em;
+
+      img {
+        width: 100%;
+      }
+
+      @media (max-width: 1200px) {
+        gap: 1em 6em;
+      }
+
+      @media (max-width: 960px) {
+        grid-template-columns: 1fr;
+        padding: 0 3rem;
+      }
+    }
+
+    &__left {
+
+      @media (max-width: 960px) {
+        display: grid;
+      }
+
+      img {
+        @media (max-width: 960px) {
+          order: 1;
+        }
+      }
+
+      .title {
+        padding-left: 12rem;
+        margin-right: -14rem;
+        margin-bottom: 12rem;
+
+        h2 {
+          @media (max-width: 960px) {
+            margin-bottom: 0;
+          }
+        }
+
+        @media (max-width: 1200px) {
+          padding-left: 4rem;
+          margin-right: 0;
+          margin-bottom: 8rem;
+        }
+
+        @media (max-width: 960px) {
+          padding-top: 5rem;
+          padding-left: 0;
+          margin-bottom: 0;
+          order: 2;
+        }
+      }
+    }
+
+    &__right {
+      @media (max-width: 960px) {
+        display: none;
+      }
+    }
+
+    &.home {
+
+      .procedure-cost__left {
+
+        .title {
+          margin-right: -30rem;
+          max-width: 760px;
+
+          @media (max-width: 1180px) {
+            padding-left: 8rem;
+            margin-right: -42rem;
+          }
+
+          @media (min-width: 1180px) {
+            padding-left: 8rem;
+            margin-right: -42rem;
+          }
+
+          @media (min-width: 1501px) {
+            padding-left: 12rem;
+            margin-right: -30rem;
+          }
+
+          @media (max-width: 960px) {
+            margin-right: 0;
+          }
+        }
+      }
+
+      .procedure-cost__mid {
+        padding-top: 22rem;
+
+        @media (max-width: 960px) {
+          padding-top: 2rem;
+        }
+      }
+    }
+  }
+
+/* ======================
+   SECTION SPACING
+====================== */
+
+#procedure-cost {
+  padding-top: 12rem;
+  overflow: hidden;
+
+  @media (max-width: 960px) {
+    padding-top: 8rem;
+  }
+}
+
+
+.container {
+  max-width: var(--container-width);
+  margin-left: auto;
+  margin-right: auto;
+  width: calc( 100% - calc( var(--container-padding-lr) * 2 ) );
+
+  &--xs {
+    max-width: var(--container-width-xs);
+  }
+
+  &--sm {
+    max-width: var(--container-width-sm);
+  }
+
+  &--md {
+    max-width: var(--container-width-md);
+  }
+
+  &--lg {
+    max-width: var(--container-width-lg);
+  }
+
+  &--xl {
+    max-width: var(--container-width-xl);
+  }
+
+  &--full {
+    max-width: var(--container-width-full);
+    width: 100%;
+  }
+
+  &--full-width-padding {
+    max-width: var(--container-width-full);
+  }
+}
+
+.container--full-width-padding{
+  max-width: 100%;
 }

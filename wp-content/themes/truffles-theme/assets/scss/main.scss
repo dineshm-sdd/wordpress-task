@@ -1,6 +1,6 @@
 /* Theme Name: Truffles Aesthetics */
 
-@use "./abstracts/index";
+@use "./abstracts" as *;
 @use "./base/reset";
 @use "./base/base";
 @use "./base/typography";
@@ -12,6 +12,8 @@
 @use "./components/button";
 @use "./components/hero";
 @use "./components/services";
+@use "./components/components";
 
 @use "./utilities/animations";
 @use "./utilities/helpers";
+@use "./utilities/utilities";

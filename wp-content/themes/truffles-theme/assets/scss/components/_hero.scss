@@ -1,28 +1,86 @@
-.hero{
-  height:80vh;
-  background:var(--color-dark);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  color:#fff;
-  position:relative;
-}
+@use '../abstracts' as *;
 
-.hero::after{
-  content:'';
-  position:absolute;
-  inset:0;
-  background:rgba(0,0,0,.5);
-}
+/* =========================
+   HERO COMPONENT
+========================= */
 
-.hero-content{
-  position:relative;
-  z-index:2;
-  max-width:800px;
-}
+.hero {
+  position: relative;
+  width: 100%;
+  height: $hero-height-desktop;
+  overflow: hidden;
+  text-align: center;
+  color: var(--c-white);
 
-.hero h1{
-  font-size:48px;
-  margin-bottom:20px;
+  @media (max-width: 768px) {
+    height: $hero-height-mobile;
+  }
+
+  /* Background Image */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--bg-image) center top / cover no-repeat;
+    z-index: 1;
+  }
+
+  /* Overlay */
+  &--overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(var(--c-white), $hero-overlay-opacity);
+    z-index: 2;
+  }
+
+  /* Container */
+  &__container {
+    position: relative;
+    z-index: 5;
+    display: grid;
+    height: 100%;
+    align-items: center;
+    padding: 6rem 2rem;
+    max-width: $container-width;
+    margin-inline: auto;
+  }
+
+  /* Eyebrow */
+  &__eyebrow {
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  /* Heading */
+  h1 {
+    font-family: $f-secondary;
+    font-weight: 400;
+    margin-bottom: 1rem;
+
+    /* Improved fluid scaling */
+    font-size: clamp(3.2rem, 2rem + 2vw, 4.4rem);
+    line-height: 1.2;
+  }
+
+  /* Description */
+  p {
+    font-family: $f-primary;
+    font-size: 1.6rem;
+    font-weight: 300;
+    max-width: 600px;
+    margin-inline: auto;
+  }
+
+  /* Video Background */
+  video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
 }

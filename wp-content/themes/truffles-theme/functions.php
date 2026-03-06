@@ -70,7 +70,15 @@ function truffles_scripts()
     // Main Script
     wp_enqueue_script('truffles-script', get_template_directory_uri() . '/assets/js/scripts.js', array(), '1.0.0', true);
 
-    wp_enqueue_script('theme-navigation', get_template_directory_uri() . '/assets/js/navigation.js', array(), '1.0.0', true);
+    
+    wp_enqueue_script(
+        'scroll-animations',
+        get_template_directory_uri() . '/js/scroll-animations.js',
+        array(),
+        '1.0',
+        true
+    );
+
 }
 add_action('wp_enqueue_scripts', 'truffles_scripts');
 
@@ -78,7 +86,8 @@ add_action('wp_enqueue_scripts', 'truffles_scripts');
 require get_template_directory() . '/inc/enqueue.php';
 
 
-function truffles_assets() {
+function truffles_assets()
+{
 
     $manifest_path = get_theme_file_path('/assets/dist/.vite/manifest.json');
 
@@ -107,7 +116,8 @@ function truffles_assets() {
 add_action('wp_enqueue_scripts', 'truffles_assets');
 
 
-function truffles_register_services_cpt() {
+function truffles_register_services_cpt()
+{
 
     register_post_type('service', array(
         'labels' => array(
@@ -128,7 +138,8 @@ function truffles_register_services_cpt() {
 add_action('init', 'truffles_register_services_cpt');
 
 
-function truffles_register_features_cpt() {
+function truffles_register_features_cpt()
+{
 
     $post_types = array(
         'injectables' => 'Injectables',
@@ -152,3 +163,101 @@ add_action('init', 'truffles_register_features_cpt');
 
 
 require_once get_template_directory() . '/inc/class-truffles-walker.php';
+
+
+function theme_social_customizer($wp_customize)
+{
+
+    // Create Section
+    $wp_customize->add_section('theme_social_section', array(
+        'title' => 'Social & Contact Info',
+        'priority' => 30,
+    ));
+
+    // Facebook
+    $wp_customize->add_setting('facebook_url');
+    $wp_customize->add_control('facebook_url', array(
+        'label' => 'Facebook URL',
+        'section' => 'theme_social_section',
+        'type' => 'url',
+    ));
+
+    // Instagram
+    $wp_customize->add_setting('instagram_url');
+    $wp_customize->add_control('instagram_url', array(
+        'label' => 'Instagram URL',
+        'section' => 'theme_social_section',
+        'type' => 'url',
+    ));
+
+    // Pinterest
+    $wp_customize->add_setting('pinterest_url');
+    $wp_customize->add_control('pinterest_url', array(
+        'label' => 'Pinterest URL',
+        'section' => 'theme_social_section',
+        'type' => 'url',
+    ));
+
+    // Phone Number
+    $wp_customize->add_setting('phone_number');
+    $wp_customize->add_control('phone_number', array(
+        'label' => 'Phone Number',
+        'section' => 'theme_social_section',
+        'type' => 'text',
+    ));
+}
+
+add_action('customize_register', 'theme_social_customizer');
+
+
+function theme_setup()
+{
+
+    // Logo support
+    add_theme_support('custom-logo', array(
+        'height' => 100,
+        'width' => 300,
+        'flex-height' => true,
+        'flex-width' => true,
+    ));
+
+    // Favicon / Site Icon support
+    add_theme_support('site-icon');
+
+    // Optional: Header image support
+    add_theme_support('custom-header', array(
+        'width' => 1920,
+        'height' => 600,
+        'flex-height' => true,
+        'flex-width' => true,
+    ));
+}
+
+add_action('after_setup_theme', 'theme_setup');
+
+/**
+ * Safe wrapper for ACF get_field function.
+ */
+function truffles_get_field($selector, $post_id = false, $format_value = true)
+{
+    if (function_exists('get_field')) {
+        return get_field($selector, $post_id, $format_value);
+    }
+    return null;
+}
+
+function theme_front_fields()
+{
+    if (!function_exists('get_fields')) {
+        return [];
+    }
+
+    $page_id = get_option('page_on_front');
+    $fields = $page_id ? get_fields($page_id) : null;
+
+    if (!$fields) {
+        $fields = get_fields();
+    }
+
+    return $fields ?: [];
+}

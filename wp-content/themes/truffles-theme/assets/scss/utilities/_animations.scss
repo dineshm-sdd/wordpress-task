@@ -1,16 +1,51 @@
-.animate{
-  opacity:0;
-  transition:opacity .6s ease, transform .6s ease;
-}
+@use '../abstracts' as *;
 
-.animate.in-view{
-  opacity:1;
-}
+.animate {
+    opacity: 0;
+    transition: opacity var(--animation-duration),
+                transform var(--animation-duration) var(--animation-transform);
 
-.fade-up{
-  transform:translateY(30px);
-}
+    &.in-view {
+      opacity: 1;
+    }
 
-.fade-up.in-view{
-  transform:none;
-}
+    &.fade-up {
+      transform: translateY(var(--animation-shift));
+
+      &.in-view {
+        transform: translateY(0);
+      }
+    }
+
+    &.fade-left {
+      transform: translate(calc(-1 * var(--animation-shift)));
+
+      @media (max-width: 768px) {
+        transform: unset;
+      }
+
+      &.in-view {
+        transform: translate(0);
+
+        @media (max-width: 768px) {
+          transform: unset;
+        }
+      }
+    }
+
+    &.fade-right {
+      transform: translate(var(--animation-shift));
+
+      @media (max-width: 768px) {
+        transform: unset;
+      }
+
+      &.in-view {
+        transform: translate(0);
+
+        @media (max-width: 768px) {
+          transform: unset;
+        }
+      }
+    }
+  }

@@ -1,4 +1,4 @@
-@use "../abstracts/variables";
+@use '../abstracts' as *;
 
 
 
@@ -17,7 +17,7 @@
         max-height: 100%;
         transition: fill .2s ease-in-out;
         fill: currentColor;
-        max-width: 25px;
+        max-width: 16px;
         margin-left: 8px;
 
         rect {
@@ -41,7 +41,7 @@
     &.active {
         color: var(--c-black);
             svg {
-                max-width: 35px;
+                max-width: 18px;
                 rect{
                 color: var(--c-black);
                 }

@@ -1,4 +1,5 @@
-@use '../abstracts/variables';
+@use '../abstracts' as *;
+
 .site-footer{
   background:var(--color-dark);
   color:#fff;

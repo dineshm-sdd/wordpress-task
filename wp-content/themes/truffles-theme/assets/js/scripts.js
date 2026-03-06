@@ -7,48 +7,48 @@ document.addEventListener('DOMContentLoaded', function () {
     // Header Scroll Logic
     function handleScroll() {
         if (window.scrollY > 50) {
-            if(header){
-            header.classList.add('bg-white', 'shadow-md', 'py-4');
-            header.classList.remove('bg-transparent', 'py-6');
+            if (header) {
+                header.classList.add('bg-white', 'shadow-md', 'py-4');
+                header.classList.remove('bg-transparent', 'py-6');
 
-            // Update text colors for sticky state
-            header.querySelectorAll('.text-white').forEach(el => {
-                el.classList.add('text-truffle-dark');
-                el.classList.remove('text-white');
-            });
-            header.querySelectorAll('.border-white\/30').forEach(el => {
-                el.classList.add('border-truffle-dark/30');
-                el.classList.remove('border-white/30');
-            });
-            header.querySelectorAll('.bg-white').forEach(el => {
-                if (el.tagName === 'SPAN') { // Hamburger lines
-                    el.classList.add('bg-truffle-dark');
-                    el.classList.remove('bg-white');
-                }
-            });
-        }
+                // Update text colors for sticky state
+                header.querySelectorAll('.text-white').forEach(el => {
+                    el.classList.add('text-truffle-dark');
+                    el.classList.remove('text-white');
+                });
+                header.querySelectorAll('.border-white\/30').forEach(el => {
+                    el.classList.add('border-truffle-dark/30');
+                    el.classList.remove('border-white/30');
+                });
+                header.querySelectorAll('.bg-white').forEach(el => {
+                    if (el.tagName === 'SPAN') { // Hamburger lines
+                        el.classList.add('bg-truffle-dark');
+                        el.classList.remove('bg-white');
+                    }
+                });
+            }
         } else {
-             if(header){
-            header.classList.add('bg-transparent', 'py-6');
-            header.classList.remove('bg-white', 'shadow-md', 'py-4');
+            if (header) {
+                header.classList.add('bg-transparent', 'py-6');
+                header.classList.remove('bg-white', 'shadow-md', 'py-4');
 
-            // Revert text colors
-            header.querySelectorAll('.text-truffle-dark').forEach(el => {
-                el.classList.add('text-white');
-                el.classList.remove('text-truffle-dark');
-            });
-            header.querySelectorAll('.border-truffle-dark\/30').forEach(el => {
-                el.classList.add('border-white/30');
-                el.classList.remove('border-truffle-dark/30');
-            });
-            header.querySelectorAll('.bg-truffle-dark').forEach(el => {
-                if (el.tagName === 'SPAN') { // Hamburger lines
-                    el.classList.add('bg-white');
-                    el.classList.remove('bg-truffle-dark');
-                }
-            });
+                // Revert text colors
+                header.querySelectorAll('.text-truffle-dark').forEach(el => {
+                    el.classList.add('text-white');
+                    el.classList.remove('text-truffle-dark');
+                });
+                header.querySelectorAll('.border-truffle-dark\/30').forEach(el => {
+                    el.classList.add('border-white/30');
+                    el.classList.remove('border-truffle-dark/30');
+                });
+                header.querySelectorAll('.bg-truffle-dark').forEach(el => {
+                    if (el.tagName === 'SPAN') { // Hamburger lines
+                        el.classList.add('bg-white');
+                        el.classList.remove('bg-truffle-dark');
+                    }
+                });
+            }
         }
-    }
     }
 
     window.addEventListener('scroll', handleScroll);
@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // Scroll Animations (Simple Intersection Observer)
-    const revealElements = document.querySelectorAll('.reveal-up');
+    const revealElements = document.querySelectorAll('.reveal-up, .animate');
     const observerOptions = {
         threshold: 0.1
     };
@@ -81,7 +81,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.classList.add('active');
+                if (entry.target.classList.contains('reveal-up')) {
+                    entry.target.classList.add('active');
+                } else if (entry.target.classList.contains('animate')) {
+                    entry.target.classList.add('in-view');
+                }
             }
         });
     }, observerOptions);

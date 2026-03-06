@@ -1,4 +1,4 @@
-@use "../abstracts/variables";
+@use '../abstracts' as *;
 
 
 /* =========================
@@ -48,7 +48,7 @@ ul {
   li {
     list-style-type: disc;
     list-style-position: inside;
-    margin-bottom: 10px;
+    margin-bottom: 7px;
   }
 }
 

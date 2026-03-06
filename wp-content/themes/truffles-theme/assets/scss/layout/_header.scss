@@ -1,4 +1,4 @@
-@use '../abstracts/variables';
+@use '../abstracts' as *;
 
 
 .header {
@@ -88,8 +88,8 @@ body.home .header:after {
   --text-color-inverted: var(--c-black);
   --nav-height: 100vh;
   --nav-columns-padding: 90px 60px;
-  --nav-font-size: 1.5rem;
-  --nav-font-size-sm: 1.7rem;
+  --nav-font-size: 1rem;
+  --nav-font-size-sm: 1.4rem;
   --nav-items-spacing: 2px;
   --nav-dropdown-arrow-size: 1.2rem;
   --nav-dropdown-arrow-size-sm: .8rem;
@@ -469,8 +469,12 @@ body.nav-active .header {
 }
 
 
-body.nav-active .header .header__container__links {
-display: none;
+body.nav-active .header:before, body.nav-active .header:after,  body.nav-active .header .header__container__links, body.nav-active .header .header__container__logo, body.nav-active .header .header__container__info a, body.nav-active .header .header__container__info button strong {
+visibility: hidden
+}
+
+body.nav-active .header .header__container__info{
+  margin-left: auto;
 }
 
 .header,

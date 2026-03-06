@@ -678,6 +678,10 @@ video {
   margin-bottom: 6rem;
 }
 
+.mb-3 {
+  margin-bottom: 0.75rem;
+}
+
 .mb-4 {
   margin-bottom: 1rem;
 }
@@ -726,14 +730,6 @@ video {
   height: 3rem;
 }
 
-.h-\[1px\] {
-  height: 1px;
-}
-
-.h-auto {
-  height: auto;
-}
-
 .h-full {
   height: 100%;
 }
@@ -744,14 +740,6 @@ video {
 
 .w-40 {
   width: 10rem;
-}
-
-.w-8 {
-  width: 2rem;
-}
-
-.w-auto {
-  width: auto;
 }
 
 .w-full {
@@ -847,12 +835,6 @@ video {
   gap: 2rem;
 }
 
-.space-x-4 > :not([hidden]) ~ :not([hidden]) {
-  --tw-space-x-reverse: 0;
-  margin-right: calc(1rem * var(--tw-space-x-reverse));
-  margin-left: calc(1rem * calc(1 - var(--tw-space-x-reverse)));
-}
-
 .space-x-6 > :not([hidden]) ~ :not([hidden]) {
   --tw-space-x-reverse: 0;
   margin-right: calc(1.5rem * var(--tw-space-x-reverse));
@@ -899,6 +881,10 @@ video {
   overflow: hidden;
 }
 
+.rounded-full {
+  border-radius: 9999px;
+}
+
 .border {
   border-width: 1px;
 }
@@ -924,11 +910,6 @@ video {
   border-color: rgb(90 96 102 / 0.3);
 }
 
-.border-truffle-gold {
-  --tw-border-opacity: 1;
-  border-color: rgb(197 160 89 / var(--tw-border-opacity, 1));
-}
-
 .border-white {
   --tw-border-opacity: 1;
   border-color: rgb(255 255 255 / var(--tw-border-opacity, 1));
@@ -945,6 +926,10 @@ video {
 .bg-\[\#1A1A1A\] {
   --tw-bg-opacity: 1;
   background-color: rgb(26 26 26 / var(--tw-bg-opacity, 1));
+}
+
+.bg-\[var\(--color-dark\)\] {
+  background-color: var(--color-dark);
 }
 
 .bg-black {
@@ -1014,11 +999,6 @@ video {
   --tw-gradient-to: transparent var(--tw-gradient-to-position);
 }
 
-.object-contain {
-  -o-object-fit: contain;
-     object-fit: contain;
-}
-
 .object-cover {
   -o-object-fit: cover;
      object-fit: cover;
@@ -1033,6 +1013,11 @@ video {
   padding-right: 3rem;
 }
 
+.px-3 {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
 .px-6 {
   padding-left: 1.5rem;
   padding-right: 1.5rem;
@@ -1041,6 +1026,11 @@ video {
 .py-24 {
   padding-top: 6rem;
   padding-bottom: 6rem;
+}
+
+.py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
 }
 
 .py-32 {
@@ -1065,10 +1055,6 @@ video {
 
 .pb-12 {
   padding-bottom: 3rem;
-}
-
-.pb-2 {
-  padding-bottom: 0.5rem;
 }
 
 .pb-20 {
@@ -1134,10 +1120,6 @@ video {
   font-size: 20vw;
 }
 
-.text-\[50px\] {
-  font-size: 50px;
-}
-
 .text-\[9px\] {
   font-size: 9px;
 }
@@ -1145,6 +1127,11 @@ video {
 .text-lg {
   font-size: 1.125rem;
   line-height: 1.75rem;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 }
 
 .text-xl {
@@ -1194,6 +1181,10 @@ video {
 
 .tracking-widest {
   letter-spacing: 0.1em;
+}
+
+.\!text-\[var\(--color-black\)\] {
+  color: var(--color-black) !important;
 }
 
 .text-truffle-dark {
@@ -1317,14 +1308,22 @@ video {
 
 /* You can still add custom styles here or keep using your SCSS files */
 
-.hover\:border-white:hover {
-  --tw-border-opacity: 1;
-  border-color: rgb(255 255 255 / var(--tw-border-opacity, 1));
+.hover\:bg-\[var\(--color-black\)\]:hover {
+  background-color: var(--color-black);
+}
+
+.hover\:bg-\[var\(--color-dark\)\]:hover {
+  background-color: var(--color-dark);
 }
 
 .hover\:bg-truffle-dark:hover {
   --tw-bg-opacity: 1;
   background-color: rgb(90 96 102 / var(--tw-bg-opacity, 1));
+}
+
+.hover\:\!text-white:hover {
+  --tw-text-opacity: 1 !important;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1)) !important;
 }
 
 .hover\:text-truffle-gold:hover {
@@ -1334,10 +1333,6 @@ video {
 
 .hover\:opacity-100:hover {
   opacity: 1;
-}
-
-.group:hover .group-hover\:w-12 {
-  width: 3rem;
 }
 
 .group:hover .group-hover\:-translate-y-2 {

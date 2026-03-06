@@ -1,5 +1,5 @@
 
-@use "../abstracts/variables";
+@use '../abstracts' as *;
 
 
 /* =========================
@@ -10,7 +10,8 @@
   --bg-color: var(--c-gray);
   --text-color: var(--c-white);
   --border-color: var(--c-gray);
-
+  --border-radius: 50px;
+  --btn-padding: 1.5em 2em;
   display: inline-block;
   padding: 1em;
   font-family: var(--f-primary);
@@ -30,8 +31,9 @@
   line-height: 1;
 
   &:hover {
-    --bg-color: var(--c-dark-gray);
-    --border-color: var(--c-dark-gray);
+   --bg-color: var(--c-dark-gray);
+      --text-color: var(--c-white);
+      --border-color: var(--c-dark-gray);
   }
 
   /* =========================
@@ -70,7 +72,60 @@
       opacity: 0.85;
     }
   }
+
+  &--diamond {
+      --bg-color: transparent;
+      --border-color: transparent;
+      --text-color: var(--c-black);
+      --btn-padding: 0;
+      padding-left: 3rem!important;
+      font-weight: 400;
+      position: relative;
+
+      &:hover {
+        --text-color: var(--c-gray);
+
+        span.box-container {
+
+          span:nth-child(1) { margin-top: -3px; }
+          span:nth-child(2) { margin-left: -2px; }
+          span:nth-child(3) { margin-left: -6px; }
+          span:nth-child(4) { margin-top: -2px; }
+        }
+      }
+
+      span {
+        transition: .3s ease-in-out;
+      }
+
+      span.box-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3px;
+        width: max-content;
+        position: absolute;
+        left: 3px;
+        margin-top: -10px;
+        margin-bottom: 0px;
+        transition: .3s ease-in-out;
+
+        span {
+          width: 12px;
+          height: 12px;
+          border: 1px solid var(--c-tan);
+          transform: rotate(45deg);
+          transition: .3s ease-in-out;
+
+          &:nth-child(1) { margin-top: 0; margin-left: 7px; }
+          &:nth-child(2) { margin-top: 10px; margin-left: -5px; }
+          &:nth-child(3) { margin-top: -15px; margin-left: -3px; }
+          &:nth-child(4) { margin-top: -5px; margin-left: -15px; }
+        }
+      }
+    }
 }
+
+ 
 
 /* =========================
    Apply .btn styles to WP elements
