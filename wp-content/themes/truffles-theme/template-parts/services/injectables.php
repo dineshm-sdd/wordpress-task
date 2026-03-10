@@ -34,38 +34,32 @@ $cat_link = get_category_link($category->term_id);
     </div>
     <div class="container container--md">
         <div class="home-non-surgical__bottom grid">
-          <?php
+            <?php
+                $args = [
+                    'post_type' => 'post',
+                    'posts_per_page' => 3,
+                    'cat' => $category->term_id
+                ];
+                $query = new WP_Query($args);
+                    if ($query->have_posts()) :
+                        while ($query->have_posts()) : $query->the_post();
+                    ?>
 
-$args = [
-'post_type' => 'post',
-'posts_per_page' => 3,
-'cat' => $category->term_id
-];
-
-$query = new WP_Query($args);
-
-if ($query->have_posts()) :
-while ($query->have_posts()) : $query->the_post();
-?>
-
-                                                <div class="home-non-surgical__box animate fade-up delay-1">
-                                               <a href="<?php the_permalink(); ?>">
-
-                                                                                        <h3> <?php the_title(); ?></h3>
-                                                                                 <?php if (has_post_thumbnail()) : ?>
-<?php the_post_thumbnail('medium'); ?>
-<?php endif; ?>     
-                                                                                    </a>
-                                        </div>
-                                        <?php
-                
-endwhile;
-wp_reset_postdata();
-endif;
-?>
-
+                    <div class="home-non-surgical__box animate fade-up delay-1">
+                        <a href="<?php the_permalink(); ?>">
+                            <h3> <?php the_title(); ?></h3>
+                            <?php if (has_post_thumbnail()) : ?>
+                            <?php the_post_thumbnail('medium'); ?>
+                            <?php endif; ?>     
+                        </a>
+                    </div>
+                    <?php                
+                        endwhile;
+                        wp_reset_postdata();
+                    endif;
+                ?>
                                     
-                                    </div>
+        </div>
     </div>
 </section>
 <?php endif; ?>
