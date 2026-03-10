@@ -10,10 +10,13 @@
 @use "./layout/footer";
 
 @use "./components/button";
-@use "./components/hero";
-@use "./components/services";
-@use "./components/components";
+
 
 @use "./utilities/animations";
 @use "./utilities/helpers";
 @use "./utilities/utilities";
+@use "./utilities/media";
+
+@use "./components/hero";
+@use "./components/services";
+@use "./components/components";

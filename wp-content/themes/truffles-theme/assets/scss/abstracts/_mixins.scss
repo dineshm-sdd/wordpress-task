@@ -1,0 +1,10 @@
+@mixin background-defaults($bgImage: initial, $bgColor: initial, $bgSize: cover, $bgPosition: "center top", $bgRepeat: no-repeat, $bgAttachment: scroll, $textColor: var(--c-dark), $bgOverlay: none) {
+  background-image: var(--bg-image, $bgImage);
+  background-color: var(--bg-color, $bgColor);
+  background-size: var(--bg-size, $bgSize);
+  background-position: var(--bg-position, $bgPosition);
+  background-repeat: var(--bg-repeat, $bgRepeat);
+  background-attachment: var(--bg-attachment, $bgAttachment);
+  color: var(--text-color, $textColor);
+  box-shadow: var(--bg-overlay-color, $bgOverlay);
+}

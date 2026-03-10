@@ -1,11 +1,214 @@
 @use '../abstracts' as *;
+@use '../utilities/media' as mq;
 
-h1,h2,h3,h4,h5,h6{
-  font-family:var(--font-heading);
-  font-weight:400;
-  text-transform:uppercase;
-  letter-spacing:.1em;
-  color:var(--color-black);
+
+@mixin typography-variables {
+    --f-primary: "Montserrat", sans-serif;
+    --f-secondary: "Playfair Display", serif;
+    --f-tertiary: "Inter", sans-serif;
+    --body-copy: 1.6rem;
+}
+
+:root {
+    @include typography-variables;
+}
+
+html {
+    font-size: 62.5%;
+}
+
+body {
+    font-family: var(--f-primary);
+    font-size: var(--body-copy);
+    color: var(--text-color);
+    font-weight: 300;
+    line-height: normal;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+// heading definitions (h1, h2... h4)
+@for $i from 1 through 4 {
+    h#{$i},
+    .h#{$i} {
+        font-family: var(--f-secondary);
+        font-size: clamp(var(--h-min), var(--h-var), var(--h-max));
+        font-weight: 400;
+        margin-bottom: 30px;
+        color: var(--c-gray);
+        line-height: 1.4;
+        @include mq.below(sm) {
+            line-height: 1.2;
+        }
+    }
+}
+
+h1,
+.h1 {
+    --h-min: 4rem;
+    --h-var: 8vw;
+    --h-max: 4.4rem;
+
+    span {
+        display: block;
+        font-size: 2.4rem;
+    }
+}
+h2,
+.h2 {
+    --h-min: 3.4rem;
+    --h-var: 8vw;
+    --h-max: 4rem;
+}
+h3,
+.h3 {
+    --h-min: 3rem;
+    --h-var: 8vw;
+    --h-max: 3.5rem;
+}
+h4,
+.h4 {
+    --h-min: 2rem;
+    --h-var: 8vw;
+    --h-max: 3.4rem;
+}
+
+ul,
+ol,
+p {
+    font-family: var(--f-primary);
+    font-size: var(--body-copy);
+    color: var(--text-color);
+    line-height: 1.8;
+}
+
+ol {
+    list-style-position: inside;
+    
+    li {
+        list-style-position: inside;
+        list-style-type: decimal;
+        margin-bottom: 20px;
+    }
+}
+
+ul {
+    list-style-position: inside;
+
+    li {
+        list-style-type: disc;
+        list-style-position: inside;
+        margin-bottom: 20px;
+    }
+}
+
+p {
+    font-family: var(--f-primary);
+    font-size: var(--body-copy);
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+
+a:not(.btn),
+button {
+    color: var(--text-color);
+    text-decoration: none;
+
+    &:visited {
+        color: var(--text-color);
+    }
+
+    &:active {
+        color: var(--text-color);
+    }
+}
+
+.main {
+    a:not(.btn) {
+        color: var(--text-color);
+        text-decoration: none;
+        position: relative;
+        transition: color .3s ease-in-out;
+        font-weight: 400;
+
+        &:visited {
+            color: var(--text-color);
+        }
+
+        &:hover {
+            color: var(--c-accent);
+
+            &::after {
+                width: 100%;
+            }
+        }
+
+        &:active {
+            color: var(--text-color);
+        }
+    }
+
+    > ul:not(.accordion) {
+        margin-left: 2rem;
+    }
+}
+
+blockquote {
+    font-size: 4rem;
+    line-height: 4.8rem;
+    text-align: center;
+    color: var(--text-color);
+}
+
+.eyebrow {
+    font-size: 1.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0;
+    @include mq.below(sm) {
+        font-size: 1.6rem;
+    }
+}
+
+.text-left,
+.has-text-align-left {
+    text-align: left;
+}
+
+.text-left-mobile {
+    @include mq.below(sm) {
+        text-align: left;
+    }
+}
+
+.text-center, 
+.has-text-align-center {
+    text-align: center;
+}
+
+.text-center-mobile {
+    @include mq.below(sm) {
+        text-align: center;
+    }
+}
+
+.text-right,
+.has-text-align-right {
+    text-align: right;
+}
+
+.text-right-mobile {
+    @include mq.below(sm) {
+        text-align: right;
+    }
+}
+
+.uppercase {
+    text-transform: uppercase;
 }
 
 .elegant-text{

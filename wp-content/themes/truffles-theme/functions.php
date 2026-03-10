@@ -56,31 +56,31 @@ add_action('widgets_init', 'truffles_widgets_init');
 /**
  * Enqueue scripts and styles.
  */
-function truffles_scripts()
-{
-    // Google Fonts: Montserrat (Sans-serif) and Playfair Display (Serif)
-    wp_enqueue_style('truffles-fonts', 'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap', array(), null);
+// function truffles_scripts()
+// {
+//     // Google Fonts: Montserrat (Sans-serif) and Playfair Display (Serif)
+//     wp_enqueue_style('truffles-fonts', 'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap', array(), null);
 
-    // Main Stylesheet
-    wp_enqueue_style('truffles-style', get_template_directory_uri() . '/assets/css/main.css', array(), '1.0.0');
+//     // Main Stylesheet
+//     wp_enqueue_style('truffles-style', get_template_directory_uri() . '/assets/css/main.css', array(), '1.0.0');
 
-    // Tailwind CSS
-    wp_enqueue_style('truffles-tailwind', get_template_directory_uri() . '/assets/css/tailwind-output.css', array(), '1.0.0');
+//     // Tailwind CSS
+//     wp_enqueue_style('truffles-tailwind', get_template_directory_uri() . '/assets/css/tailwind-output.css', array(), '1.0.0');
 
-    // Main Script
-    wp_enqueue_script('truffles-script', get_template_directory_uri() . '/assets/js/scripts.js', array(), '1.0.0', true);
+//     // Main Script
+//     wp_enqueue_script('truffles-script', get_template_directory_uri() . '/assets/js/scripts.js', array(), '1.0.0', true);
 
     
-    wp_enqueue_script(
-        'scroll-animations',
-        get_template_directory_uri() . '/js/scroll-animations.js',
-        array(),
-        '1.0',
-        true
-    );
+//     // wp_enqueue_script(
+//     //     'scroll-animations',
+//     //     get_template_directory_uri() . '/js/scroll-animations.js',
+//     //     array(),
+//     //     '1.0',
+//     //     true
+//     // );
 
-}
-add_action('wp_enqueue_scripts', 'truffles_scripts');
+// }
+// add_action('wp_enqueue_scripts', 'truffles_scripts');
 
 
 require get_template_directory() . '/inc/enqueue.php';

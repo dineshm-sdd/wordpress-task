@@ -1,0 +1,39 @@
+@use "sass:map";
+
+$breakpoints: (
+  xs: 420px,
+  sm: 768px,
+  md: 960px,
+  lg: 1180px,
+  xl: 1460px
+);
+
+$key: medium;
+
+@mixin below($key) {
+  $size: map.get($breakpoints, $key);
+
+  @media only screen and (max-width: $size) {
+    @content;
+  }
+}
+
+@mixin above($key) {
+  $size: map.get($breakpoints, $key);
+
+  @media only screen and (min-width: $size) {
+    @content;
+  }
+}
+
+@mixin custom-below($size) {
+  @media screen and (max-width: #{$size}px) {
+    @content;
+  }
+}
+
+@mixin custom-above($size) {
+  @media screen and (min-width: #{$size + 1}px) {
+    @content;
+  }
+}

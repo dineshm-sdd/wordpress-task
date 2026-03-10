@@ -175,8 +175,8 @@ $phone     = get_theme_mod('phone_number');
 			</p>
         </div>
         <div class="main-navigation__right-column__cta flex flex-col">
-            <a class="bg-[var(--color-dark)] hover:bg-[var(--color-black)] rounded-full px-3 py-3 text-white text-sm mb-3 font-bold" href="<?php echo esc_url(home_url('/contact-us/')); ?>">Schedule a Consultation</a>
-            <a class="px-3 py-3 border border-primary !text-[var(--color-black)] font-bold bg-transparent rounded-full transition duration-300 hover:bg-[var(--color-dark)] hover:!text-white text-sm" href="<?php echo esc_url(home_url('/locations/')); ?>">Our Locations</a>
+            <a class="btn" href="<?php echo esc_url(home_url('/contact-us/')); ?>">Schedule a Consultation</a>
+            <a class="btn btn--outline" href="<?php echo esc_url(home_url('/locations/')); ?>">Our Locations</a>
         </div>
     </aside><!-- .main-navigation__right-column -->
 </div>

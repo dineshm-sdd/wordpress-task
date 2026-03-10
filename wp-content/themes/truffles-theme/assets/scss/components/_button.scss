@@ -5,134 +5,185 @@
 /* =========================
    BUTTON BASE
 ========================= */
-
-.btn {
-  --bg-color: var(--c-gray);
-  --text-color: var(--c-white);
-  --border-color: var(--c-gray);
-  --border-radius: 50px;
-  --btn-padding: 1.5em 2em;
-  display: inline-block;
-  padding: 1em;
-  font-family: var(--f-primary);
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  border-radius: 50px;
-  border: 1px solid var(--border-color);
-  background: var(--bg-color);
-  color: var(--text-color);
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-sizing: border-box;
-  width: fit-content;
-  line-height: 1;
-
-  &:hover {
-   --bg-color: var(--c-dark-gray);
-      --text-color: var(--c-white);
-      --border-color: var(--c-dark-gray);
-  }
-
-  /* =========================
-     MODIFIERS (ONLY FOR .btn)
-  ========================== */
-
-  &--primary {
-    --bg-color: var(--color-primary);
-    --border-color: var(--color-primary);
-    --text-color: #fff;
-
-    &:hover {
-      --bg-color: var(--color-dark);
-      --border-color: var(--color-dark);
-    }
-  }
-
-  &--outline {
-    --bg-color: transparent;
-    --text-color: var(--color-primary);
-    --border-color: var(--color-primary);
-    padding: 12px 15px;
-
-    &:hover {
-      --bg-color: var(--color-primary);
-      --text-color: #fff;
-    }
-  }
-
-  &--inverted {
-    --bg-color: #fff;
-    --text-color: #000;
-    --border-color: #fff;
-
-    &:hover {
-      opacity: 0.85;
-    }
-  }
-
-  &--diamond {
-      --bg-color: transparent;
-      --border-color: transparent;
-      --text-color: var(--c-black);
-      --btn-padding: 0;
-      padding-left: 3rem!important;
-      font-weight: 400;
-      position: relative;
-
-      &:hover {
-        --text-color: var(--c-gray);
-
-        span.box-container {
-
-          span:nth-child(1) { margin-top: -3px; }
-          span:nth-child(2) { margin-left: -2px; }
-          span:nth-child(3) { margin-left: -6px; }
-          span:nth-child(4) { margin-top: -2px; }
-        }
-      }
-
-      span {
-        transition: .3s ease-in-out;
-      }
-
-      span.box-container {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 3px;
-        width: max-content;
-        position: absolute;
-        left: 3px;
-        margin-top: -10px;
-        margin-bottom: 0px;
-        transition: .3s ease-in-out;
-
-        span {
-          width: 12px;
-          height: 12px;
-          border: 1px solid var(--c-tan);
-          transform: rotate(45deg);
-          transition: .3s ease-in-out;
-
-          &:nth-child(1) { margin-top: 0; margin-left: 7px; }
-          &:nth-child(2) { margin-top: 10px; margin-left: -5px; }
-          &:nth-child(3) { margin-top: -15px; margin-left: -3px; }
-          &:nth-child(4) { margin-top: -5px; margin-left: -15px; }
-        }
-      }
-    }
-}
-
- 
-
-/* =========================
-   Apply .btn styles to WP elements
-========================= */
-
+.btn,
+a.btn,
 .wp-block-search__button,
 input[type="submit"],
 button.btn--search {
-  @extend .btn;
+    --bg-color: var(--c-gray);
+    --text-color: var(--c-white);
+    --border-color: var(--c-gray);
+    --border-radius: 50px;
+    --btn-padding: 1.5em 2em;
+    background: var(--bg-color);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    padding: var(--btn-padding);
+    font-family: var(--f-primary);
+    font-size: 1.6rem;
+    text-decoration: none;
+    display: inline-block;
+    transition: .2s ease-in-out;
+    box-sizing: border-box;
+    width: fit-content;
+    line-height: 0;
+
+    &:hover {
+        --bg-color: var(--c-dark-gray);
+        --text-color: var(--c-white);
+        --border-color: var(--c-dark-gray);
+    }
+}
+
+.btn,
+a.btn {
+    &--sm {
+        --btn-padding: 1em 2.4em;
+    }
+
+    &--diamond {
+        --bg-color: transparent;
+        --border-color: transparent;
+        --text-color: var(--c-black);
+        --btn-padding: 0;
+        padding-left: 4.5rem;
+        font-weight: 400;
+        position: relative;
+        &:before {
+
+        }
+        &:hover {
+            --bg-color: transparent;
+            --border-color: transparent;
+            --text-color: var(--c-gray);
+            --btn-padding: 0;
+            span {
+                &.box-container {
+                    span {
+                        &:nth-child(1) {
+                            margin-top: -3px;
+                        }
+                        &:nth-child(2) {
+                            margin-left: -2px;
+                        }
+                        &:nth-child(3) {
+                            margin-left: -6px;
+                        }
+                        &:nth-child(4) {
+                            margin-top: -2px;
+                        }
+                    }
+                }
+            }
+        }
+        span {
+            transition: .3s ease-in-out;
+            &.box-container {
+                grid-template-columns: 1fr 1fr;
+                width: max-content;
+                //margin-right: 2px;
+                display: grid;
+                gap: 3px;
+                margin-top: -16px;
+                margin-bottom: -15px;
+                position: absolute;
+                left: 3px;
+                //transform: rotate(45deg);
+                transition: .3s ease-in-out;
+                 span {
+                     width: 12px;
+                     height: 12px;
+                     border: 1px solid var(--c-tan);
+                     transform: rotate(45deg);
+                     transition: .3s ease-in-out;
+                     &:nth-child(1) {
+                         margin-top: 0;
+                         margin-left: 7px;
+                     }
+                     &:nth-child(2) {
+                         margin-top: 10px;
+                         margin-left: -5px;
+                     }
+                     &:nth-child(3) {
+                         margin-top: -15px;
+                         margin-left: -3px;
+                     }
+                     &:nth-child(4) {
+                         margin-top: -5px;
+                         margin-left: -15px;
+                     }
+                 }
+            }
+        }
+    }
+
+    &--outline {
+        --bg-color: transparent;
+        --text-color: var(--c-black);
+        --border-color: var(--c-ultra-light-gray);
+
+        &:hover {
+            --bg-color: var(--c-gray);
+            --text-color: var(--c-white);
+            --border-color: var(--c-gray);
+        }
+    }
+
+    &--inverted {
+        --bg-color: var(--c-white);
+        --text-color: var(--c-black);
+        --border-color: var(--c-white);
+
+        &:hover {
+            --bg-color: var(--c-gray);
+            --text-color: var(--c-white);
+            --border-color: var(--c-gray);
+        }
+
+        &.btn--outline {
+            --bg-color: transparent;
+            --text-color: var(--c-white);
+            --border-color: var(--c-white);
+
+            &:hover {
+                --bg-color: var(--c-white);
+                --text-color: var(--c-black);
+                --border-color: var(--c-white);
+            }
+        }
+
+        &.btn--diamond {
+            --bg-color: transparent;
+            --text-color: var(--c-white);
+            --border-color: transparent;
+            &:hover {
+                --bg-color: transparent;
+                --text-color: var(--c-white);
+                --border-color: transparent;
+            }
+        }
+    }
+
+    &--light {
+        --text-color: var(--text-color-inverted);
+        
+        &:hover {
+            --text-color: var(--text-color-inverted);
+        }
+    }
+
+    &--dark {
+        --bg-color: var(--c-black);
+        --text-color: var(--text-color-inverted);
+        background: var(--bg-color);
+        
+        &:hover {
+            --text-color: var(--text-color-inverted);
+        }
+    }
+}
+
+.wp-block-search__input {
+    margin-bottom: 2rem;
 }

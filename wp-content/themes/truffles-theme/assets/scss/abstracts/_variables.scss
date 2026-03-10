@@ -77,18 +77,32 @@ $hero-overlay-opacity: 0.3;
   --color-light: #f9f9f9;
   --color-white: #ffffff;
 
-  --color-text: #5a6066;
-  --color-text-light: #8e9499;
+   --color-text: #5a6066;
+   --color-text-light: #8e9499;
+  
+   /* Legacy Colors */
 
-
-  /* Legacy Colors */
-
-  --c-white: #ffffff;
-  --c-black: #2c3033;
-  --c-gray: #5a6066;
-  --c-dark-gray: #3e4347;
-  --c-ultra-light-gray: #eaeaea;
-  --c-tan: #c5a059;
+   --c-white: #ffffff;
+   --c-black: #2c3033;
+   --c-gray: #5a6066;
+   --c-dark-gray: #3e4347;
+   --c-ultra-light-gray: #eaeaea;
+   --c-tan: #c5a059;
+   --c-white: #ffffff;
+   --c-offwhite: #F6F5FB;
+   --c-black: #000000;
+   --c-ultra-light-gray: #ececec;
+   --c-ultra-dark-gray: #dcdcdc;
+   --c-light-gray: #8F8F8F;
+   --c-light: var(--c-white);
+   --c-dark: var(--c-black);
+   --c-dark-gray: #464C4E;
+   --c-gray: #686F77;
+   --c-tan: #d9b6a3;
+   --c-tan-hover: #b38f7c;
+   --c-accent: var(--c-tan-hover);
+   --text-color: var(--c-black);
+   --text-color-inverted: var(--c-white);
 
 
   /* Typography */
@@ -96,7 +110,7 @@ $hero-overlay-opacity: 0.3;
   --f-primary: "Montserrat", sans-serif;
   --f-secondary: "Playfair Display", serif;
   --f-tertiary: "Inter", sans-serif;
-  --body-copy: 1rem;
+  --body-copy: 1.6rem;
 
 
   /* Layout */
@@ -109,7 +123,7 @@ $hero-overlay-opacity: 0.3;
     --container-width-xl: 1700px;
     --container-width-full: 100%;
     --container-padding-lr: 30px;
-      --section-padding: 100px 20px;
+    --section-padding: 100px 20px;
 
 
   /* Spacing utilities generated from SCSS map */
