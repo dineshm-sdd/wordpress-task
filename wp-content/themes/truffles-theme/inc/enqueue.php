@@ -10,18 +10,18 @@ function truffles_enqueue_assets() {
         null
     );
 
-    // Main CSS
-    wp_enqueue_style(
-        'truffles-main-style',
-        get_template_directory_uri() . '/assets/css/main.css',
-        array(),
-        '1.0'
-    );
-
     // Tailwind CSS
     wp_enqueue_style(
         'truffles-tailwind',
         get_template_directory_uri() . '/assets/css/tailwind-output.css',
+        array(),
+        '1.0'
+    );
+
+     // Main CSS
+    wp_enqueue_style(
+        'truffles-main-style',
+        get_template_directory_uri() . '/assets/css/main.css',
         array(),
         '1.0'
     );

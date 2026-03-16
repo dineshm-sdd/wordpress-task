@@ -5,18 +5,17 @@
 @use "./base/base";
 @use "./base/typography";
 
+@use "./layout/layout";
 @use "./layout/grid";
 @use "./layout/header";
 @use "./layout/footer";
-
-@use "./components/button";
-
 
 @use "./utilities/animations";
 @use "./utilities/helpers";
 @use "./utilities/utilities";
 @use "./utilities/media";
 
+@use "./components/button";
 @use "./components/hero";
 @use "./components/services";
 @use "./components/components";

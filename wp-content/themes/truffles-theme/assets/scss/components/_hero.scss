@@ -22,6 +22,8 @@
     position: absolute;
     inset: 0;
     background: var(--bg-image) center top / cover no-repeat;
+    background-attachment: fixed; /* CSS Parallax effect */
+    will-change: transform;
     z-index: 1;
   }
 

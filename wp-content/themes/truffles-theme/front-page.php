@@ -25,7 +25,7 @@ $poster_image = truffles_get_field('poster_image');
 <?php get_header(); ?>
 <?php if ($banner_heading || $banner_description || $shop_url || $video): ?>
     <!-- Hero Section with Background Video Placeholder -->
-    <section class="hero min-h-screen flex items-center justify-center relative overflow-hidden bg-black">
+    <section class="hero min-h-screen flex items-center justify-center relative overflow-hidden bg-black bg-fixed">
         <div class="absolute inset-0 z-0">
             <!-- In a real scenario, this would be a video tag. Using a dark placeholder for now -->
             <div class="w-full h-full bg-[#1A1A1A] opacity-60"></div>
@@ -69,7 +69,12 @@ get_template_part('template-parts/sections/about', null, $fields);
 
 get_template_part('template-parts/services/injectables');
 get_template_part('template-parts/services/lasers');
+get_template_part('template-parts/services/skin-face', null, $fields);
+get_template_part('template-parts/services/wellness', null, $fields);
+get_template_part('template-parts/sections/company-info');
 ?>
+
+
 
 
 <!-- Section 3: Consultation -->

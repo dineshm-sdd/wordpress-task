@@ -8,7 +8,7 @@ $video = truffles_get_field('hero_video');
 
 <?php if ($bg): ?>
 
-    <section class="hero hero--overlay hero--animation hero--sub hero--image" style="
+    <section class="hero hero--overlay hero--animation hero--sub hero--image bg-fixed" style="
         --bg-image: url(<?php echo esc_url($bg); ?>);
         --bg-image-mobile: url(<?php echo esc_url($bg_mobile ?: $bg); ?>);
         --overlay-opacity: 0.3;

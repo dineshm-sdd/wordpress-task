@@ -5,6 +5,7 @@ $category = get_term_by('name', 'Injectables', 'category');
 if ($category && !is_wp_error($category)) :
 
 $cat_link = get_term_link($category);
+
 ?>
 
 <section id="home-non-surgical" class="home-non-surgical">
@@ -56,37 +57,46 @@ $cat_link = get_term_link($category);
 
         <div class="home-non-surgical__bottom grid">
 
+       <?php
+
+$args = [
+    'post_type'      => 'post',
+    'posts_per_page' => -1,
+    'category__in'   => [$category->term_id],
+];
+
+$query = new WP_Query($args);
+
+if ($query->have_posts()) :
+
+    while ($query->have_posts()) : $query->the_post();
+
+        $featured_image = get_field('featured_image');
+?>
+
+<div class="home-non-surgical__box animate fade-up delay-1">
+
+    <a href="<?php the_permalink(); ?>">
+        <h3><?php the_title(); ?></h3>
+
         <?php
-
-        $query = new WP_Query([
-            'post_type' => 'post',
-            'posts_per_page' => 3,
-            'category__in' => [$category->term_id]
-        ]);
-
-        if ($query->have_posts()) :
-            while ($query->have_posts()) : $query->the_post();
+        if ($featured_image) {
+            echo wp_get_attachment_image($featured_image['ID'], 'full');
+        }
         ?>
 
-        <div class="home-non-surgical__box animate fade-up delay-1">
+    </a>
 
-            <a href="<?php the_permalink(); ?>">
+</div>
 
-                <h3><?php the_title(); ?></h3>
+<?php
+    endwhile;
 
-                <?php if (has_post_thumbnail()) : ?>
-                    <?php the_post_thumbnail('medium'); ?>
-                <?php endif; ?>
+    wp_reset_postdata();
 
-            </a>
-
-        </div>
-
-        <?php
-endwhile;
-wp_reset_postdata();
 else :
-echo '<p>No posts found.</p>';
+    echo '<p>No posts found.</p>';
+
 endif;
 ?>
 

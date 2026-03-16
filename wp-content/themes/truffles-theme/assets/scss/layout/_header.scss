@@ -1,10 +1,10 @@
 @use '../abstracts' as *;
+@use '../utilities/media' as mq;
 
 
 .header {
   --text-color: var(--c-white);
   --header-offset: 28px;
-
   position: absolute;
   top: var(--header-offset);
   left: 0;
@@ -15,9 +15,10 @@
 }
 
 .header__container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+    display: grid;
+    grid-template-columns: 1fr 3.5fr;
+    min-height: 0;
+    align-items: center;
 }
 
 .header__container a {
@@ -82,6 +83,84 @@ body.home .header:before {
 body.home .header:after {
   right: 0;
 }
+
+body.home {
+    .header {
+        &:before,
+        &:after {
+            background: rgba(255,255,255,.2);
+            content: '';
+            width: 42%;
+            height: 1px;
+            position: absolute;
+            bottom: 0;
+            @include mq.custom-below(1110) {
+                display: none;
+            }
+            @include mq.custom-above(1100) {
+                width: 38%;
+            }
+            @include mq.custom-above(1300) {
+                width: 40%;
+            }
+            @include mq.custom-above(1500) {
+                width: 42%;
+            }
+        }
+        &:before {
+            left: 0;
+        }
+        &:after {
+            right: 0;
+        }
+        &__container {
+            grid-template-columns: 2fr 1fr 2fr;
+            &__links {
+                justify-self: flex-start;
+                display: block;
+            }
+            &__logo {
+                justify-self: center;
+                a {
+                    flex-direction: column;
+                    justify-content: center;
+                    margin-top: 1rem;
+                    margin-bottom: -12rem;
+                    .symbol {
+                        width: 135px;
+                        max-width: 135px;
+                        @include mq.below(sm) {
+                            width: 95px;
+                            max-width: 95px;
+                        }
+                    }
+                    .text {
+                        margin-top: 3px;
+                        margin-left: 0;
+                        width: 200px;
+                        max-width: 200px;
+                        @include mq.below(sm) {
+                            width: 150px;
+                            max-width: 150px;
+                        }
+                    }
+                }
+            }
+            &__info {
+                ul {
+                    display: none;
+                }
+                .phone,
+                .btn {
+                    @include mq.custom-below(1110) {
+                        display: none;
+                    }
+                }
+            }
+        }
+    }
+}
+
 
 .main-navigation {
   --text-color: var(--c-white);

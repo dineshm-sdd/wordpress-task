@@ -1,8 +1,36 @@
 @use '../abstracts' as *;
+@use '../utilities/media' as mq;
 
 
-.grid{display:grid;gap:30px;}
-.grid-2{grid-template-columns:repeat(2,1fr);}
-.grid-3{grid-template-columns:repeat(3,1fr);}
-.grid-4{grid-template-columns:repeat(4,1fr);}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); // auto number of columns
+  gap: 20px;
+  align-items: flex-start;
 
+  @include mq.below(sm) {
+    grid-template-columns: 1fr;
+  }
+
+  &.no-gap {
+    gap: unset;
+  }
+}
+
+.grid-v-align-center {
+  .container {
+    align-items: center;
+  }
+}
+
+.grid-v-align-bottom {
+  .container {
+    align-items: end;
+  }
+}
+
+.grid-v-align-evenly-spaced {
+  .container {
+    align-items: space-between;
+  }
+}

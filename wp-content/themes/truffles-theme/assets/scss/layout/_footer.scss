@@ -20,3 +20,238 @@
   font-size:12px;
   color:var(--color-text-light);
 }
+
+
+#footer{
+    background-color: rgb(70, 76, 78);
+    background-repeat: no-repeat;
+    --text-color: var(--c-light);
+
+}
+  .footer {
+
+  ul li {
+    list-style: none;
+    line-height: 1.2;
+  }
+
+  &__top {
+    background-color: var(--bg-color);
+
+    .container {
+      width: 100%;
+    }
+
+    a {
+      transition: .3s ease-in-out;
+
+      &:hover {
+        color: var(--c-tan);
+      }
+    }
+
+    &__first-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8rem 3rem 10rem;
+
+      @media only screen and (max-width: 960px) {
+        grid-template-columns: 1fr;
+        padding: 4rem 3rem;
+      }
+
+      .logo {
+        text-align: center;
+
+        @media only screen and (max-width: 960px) {
+          margin: 6rem 0;
+        }
+
+        svg {
+          width: 100%;
+          height: auto;
+          max-width: 250px;
+
+          @media only screen and (max-width: 1180px) {
+            max-width: 200px;
+          }
+        }
+
+        .symbol {
+          fill: var(--c-tan);
+          max-width: 160px;
+          display: inline-block;
+          margin-bottom: 6px;
+
+          @media only screen and (max-width: 1180px) {
+            max-width: 120px;
+          }
+        }
+
+        .text {
+          fill: var(--c-white);
+        }
+      }
+
+      .ctc-info {
+        align-self: center;
+        text-align: center;
+
+        .phone {
+          font-family: var(--f-secondary);
+          font-size: 4rem;
+          margin: 0;
+        }
+
+        .phone-ext {
+          display: flex;
+          flex-direction: column;
+          gap: .5rem;
+
+          a {
+            font-weight: 700;
+          }
+
+          span {
+            order: 0;
+
+            &:nth-of-type(1) { order: 3; }
+            &:nth-of-type(2) { order: 1; }
+            &:nth-of-type(3) { order: 2; }
+            &:nth-of-type(4) { order: 4; }
+            &:nth-of-type(5) { order: 5; }
+          }
+        }
+
+        .social {
+          li {
+            display: inline-block;
+            list-style: none;
+
+            a {
+              svg {
+                --social-icon-size: 28px;
+                width: 100%;
+                height: auto;
+                max-width: var(--social-icon-size);
+                max-height: var(--social-icon-size);
+                fill: currentColor;
+              }
+            }
+          }
+        }
+      }
+
+      .menu {
+        align-self: center;
+
+        ul {
+          text-align: center;
+          font-weight: 400;
+
+          li:last-child {
+            margin-bottom: 0;
+          }
+        }
+      }
+
+      
+    }
+
+    &__second-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--c-gray);
+      color: var(--text-color);
+      font-size: 1.3rem;
+      font-weight: 400;
+      padding: 4rem 3rem;
+
+      @media only screen and (max-width: 960px) {
+        grid-template-columns: 1fr;
+      }
+
+      .copyright {
+        justify-self: start;
+        line-height: 1.4;
+
+        @media only screen and (max-width: 960px) {
+          justify-self: center;
+          line-height: 2;
+        }
+      }
+
+      .links {
+        justify-self: center;
+        line-height: 1.4;
+
+        ul{
+          display: flex;
+        }
+          li{
+            padding: 0 10px;
+            position: relative;
+            display: inline-block;
+            &::after{
+              content: '|';
+              color: #fff;
+              padding: 0 5px;
+              font-size: 16px;
+              display: inline-block;
+              position: absolute;
+            }
+          &:last-child{
+            &:after{
+              display: none;
+            }
+          }
+        }
+      
+
+        @media only screen and (max-width: 960px) {
+          justify-self: center;
+          line-height: 2;
+        }
+      }
+
+      .credits {
+        justify-self: end;
+        margin-top: -6px;
+        line-height: 1.4;
+
+        @media only screen and (max-width: 960px) {
+          justify-self: center;
+          margin-top: 0;
+          line-height: 2;
+        }
+      }
+    }
+  }
+
+  &__bottom {
+    background-color: var(--c-white);
+    color: var(--c-black);
+    text-align: center;
+    padding-top: 5rem;
+    padding-bottom: 3rem;
+
+    @media only screen and (max-width: 768px) {
+      padding-bottom: 70px;
+    }
+
+    p,
+    a {
+      color: var(--c-black);
+    }
+
+    a {
+      transition: .3s ease-in-out;
+
+      &:hover {
+        color: var(--c-gray);
+      }
+    }
+  }
+}
+
+
