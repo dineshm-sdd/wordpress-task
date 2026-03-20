@@ -654,6 +654,10 @@ video {
   margin-right: auto;
 }
 
+.mb-12 {
+  margin-bottom: 3rem;
+}
+
 .mb-16 {
   margin-bottom: 4rem;
 }
@@ -672,14 +676,6 @@ video {
 
 .mt-16 {
   margin-top: 4rem;
-}
-
-.mb-8 {
-  margin-bottom: 2rem;
-}
-
-.mb-12 {
-  margin-bottom: 3rem;
 }
 
 .block {
@@ -712,10 +708,6 @@ video {
 
 .w-full {
   width: 100%;
-}
-
-.max-w-3xl {
-  max-width: 48rem;
 }
 
 .max-w-4xl {
@@ -754,6 +746,10 @@ video {
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
+.resize {
+  resize: both;
+}
+
 .flex-col {
   flex-direction: column;
 }
@@ -764,16 +760,6 @@ video {
 
 .justify-center {
   justify-content: center;
-}
-
-.gap-8 {
-  gap: 2rem;
-}
-
-.space-y-12 > :not([hidden]) ~ :not([hidden]) {
-  --tw-space-y-reverse: 0;
-  margin-top: calc(3rem * calc(1 - var(--tw-space-y-reverse)));
-  margin-bottom: calc(3rem * var(--tw-space-y-reverse));
 }
 
 .space-y-8 > :not([hidden]) ~ :not([hidden]) {
@@ -840,16 +826,6 @@ video {
   background-color: rgb(90 96 102 / var(--tw-bg-opacity, 1));
 }
 
-.bg-truffle-gold {
-  --tw-bg-opacity: 1;
-  background-color: rgb(197 160 89 / var(--tw-bg-opacity, 1));
-}
-
-.bg-truffle-light {
-  --tw-bg-opacity: 1;
-  background-color: rgb(249 249 249 / var(--tw-bg-opacity, 1));
-}
-
 .bg-white {
   --tw-bg-opacity: 1;
   background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
@@ -883,11 +859,6 @@ video {
      object-fit: cover;
 }
 
-.px-12 {
-  padding-left: 3rem;
-  padding-right: 3rem;
-}
-
 .px-6 {
   padding-left: 1.5rem;
   padding-right: 1.5rem;
@@ -903,19 +874,9 @@ video {
   padding-bottom: 6rem;
 }
 
-.py-32 {
-  padding-top: 8rem;
-  padding-bottom: 8rem;
-}
-
 .py-4 {
   padding-top: 1rem;
   padding-bottom: 1rem;
-}
-
-.py-5 {
-  padding-top: 1.25rem;
-  padding-bottom: 1.25rem;
 }
 
 .py-6 {
@@ -925,10 +886,6 @@ video {
 
 .pb-24 {
   padding-bottom: 6rem;
-}
-
-.pt-10 {
-  padding-top: 2.5rem;
 }
 
 .pt-40 {
@@ -947,11 +904,6 @@ video {
   font-family: Playfair Display, serif;
 }
 
-.text-2xl {
-  font-size: 1.5rem;
-  line-height: 2rem;
-}
-
 .text-4xl {
   font-size: 2.25rem;
   line-height: 2.5rem;
@@ -966,17 +918,8 @@ video {
   font-size: 10px;
 }
 
-.text-\[11px\] {
-  font-size: 11px;
-}
-
 .text-\[20vw\] {
   font-size: 20vw;
-}
-
-.text-lg {
-  font-size: 1.125rem;
-  line-height: 1.75rem;
 }
 
 .text-xl {
@@ -1012,17 +955,13 @@ video {
   letter-spacing: 0.3em;
 }
 
-.tracking-wider {
-  letter-spacing: 0.05em;
-}
-
 .text-truffle-dark {
   --tw-text-opacity: 1;
   color: rgb(90 96 102 / var(--tw-text-opacity, 1));
 }
 
-.text-truffle-dark\/60 {
-  color: rgb(90 96 102 / 0.6);
+.text-truffle-dark\/80 {
+  color: rgb(90 96 102 / 0.8);
 }
 
 .text-truffle-gold {
@@ -1037,10 +976,6 @@ video {
 
 .text-white\/40 {
   color: rgb(255 255 255 / 0.4);
-}
-
-.text-truffle-dark\/80 {
-  color: rgb(90 96 102 / 0.8);
 }
 
 .antialiased {
@@ -1059,12 +994,6 @@ video {
 .shadow-md {
   --tw-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);
-  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
-}
-
-.shadow-xl {
-  --tw-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-  --tw-shadow-colored: 0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
 
@@ -1087,18 +1016,6 @@ video {
   transition-duration: 150ms;
 }
 
-.transition-all {
-  transition-property: all;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
-}
-
-.transition-colors {
-  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
-}
-
 .delay-300 {
   transition-delay: 300ms;
 }
@@ -1107,30 +1024,17 @@ video {
   transition-delay: 500ms;
 }
 
-.duration-500 {
-  transition-duration: 500ms;
-}
-
 /* You can still add custom styles here or keep using your SCSS files */
 
-.hover\:bg-truffle-dark:hover {
-  --tw-bg-opacity: 1;
-  background-color: rgb(90 96 102 / var(--tw-bg-opacity, 1));
-}
-
-.hover\:text-truffle-gold:hover {
-  --tw-text-opacity: 1;
-  color: rgb(197 160 89 / var(--tw-text-opacity, 1));
-}
-
 @media (min-width: 768px) {
-  .md\:flex-row {
-    flex-direction: row;
-  }
-
   .md\:text-3xl {
     font-size: 1.875rem;
     line-height: 2.25rem;
+  }
+
+  .md\:text-5xl {
+    font-size: 3rem;
+    line-height: 1;
   }
 
   .md\:text-7xl {
@@ -1142,21 +1046,16 @@ video {
     font-size: 6rem;
     line-height: 1;
   }
-
-  .md\:text-5xl {
-    font-size: 3rem;
-    line-height: 1;
-  }
 }
 
 @media (min-width: 1024px) {
-  .lg\:text-9xl {
-    font-size: 8rem;
+  .lg\:text-6xl {
+    font-size: 3.75rem;
     line-height: 1;
   }
 
-  .lg\:text-6xl {
-    font-size: 3.75rem;
+  .lg\:text-9xl {
+    font-size: 8rem;
     line-height: 1;
   }
 }

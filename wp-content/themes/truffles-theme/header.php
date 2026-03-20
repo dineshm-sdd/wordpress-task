@@ -25,35 +25,45 @@ $phone     = get_theme_mod('phone_number');
         <div class="header__container container container--full-width-padding">
             <div class="header__container__links animate fade-up delay-2 in-view">
                <?php
+                    wp_nav_menu(array(
+                        'theme_location' => 'header_left',
+                        'container'      => false,
+                        'menu_class'     => '',
+                        'menu_id'        => 'menu-header-menu',
+                    ));
+                ?>
+            </div>
+            
+			<div class="header__container__logo animate fade-up delay-4 in-view">
+                <div class="symbol">
+                    <?php
+                        if (has_custom_logo()) {
+                            the_custom_logo();
+                        } else {
+                        ?>
+                            <a href="<?php echo esc_url(home_url('/')); ?>">
+                            <?php bloginfo('name'); ?>
+                                </a>
+                            <?php
+                        }
+                    ?>
+                </div>
+            </div>
+
+            <div class="header__container__info animate fade-up delay-6 in-view">  
+
+                <?php
             wp_nav_menu(array(
                 'theme_location' => 'header_left',
                 'container'      => false,
                 'menu_class'     => '',
-                'menu_id'        => 'menu-header-menu',
+                'menu_id'        => 'menu-header-menu-1',
             ));
             ?>
-            </div>
-            
-			<div class="header__container__logo animate fade-up delay-4 in-view">
-                    <div class="symbol">
-					<?php
-						if (has_custom_logo()) {
-							the_custom_logo();
-						} else {
-						?>
-							<a href="<?php echo esc_url(home_url('/')); ?>">
-							<?php bloginfo('name'); ?>
-								</a>
-							<?php
-						}
-					?>
-                    </div>
-            </div>
 
-            <div class="header__container__info animate fade-up delay-6 in-view">  
                 <a href="<?php echo esc_url(home_url('/contact-us/')); ?>" class="phone">Contact Us</a>
 				<?php if ($phone): ?>
-                	<a href="tel:<?php echo esc_attr(preg_replace('/[^0-9+]/', '', $phone)); ?>" class="btn btn--outline mr-4"><?php echo esc_html($phone); ?></a>
+                	<a href="tel:<?php echo esc_attr(preg_replace('/[^0-9+]/', '', $phone)); ?>" class="btn btn--inverted btn--outline mr-4"><?php echo esc_html($phone); ?></a>
 				<?php endif; ?>
                 <button type="button" aria-controls="main-navigation" aria-label="Toggle navigation menu"
                     class="menu-toggle">
@@ -74,62 +84,78 @@ $phone     = get_theme_mod('phone_number');
 		<?php the_custom_logo(); ?>
 		</div>
         <ul class="main-navigation__nav">
-			<?php
-        $sections = array(
-            'injectables' => 'Injectables',
-            'lasers'      => 'Lasers',
-            'skin_face'   => 'Skin & Face',
-            'wellness'    => 'Wellness',
-        );
 
-        foreach ($sections as $post_type => $label) :
-            $archive_link = get_post_type_archive_link($post_type);
-        ?>
-            <li class="featured has-submenu">
-                <a href="<?php echo esc_url($archive_link); ?>">
-                    <?php echo esc_html($label); ?>
-                </a>
+<?php
+$terms = get_terms(array(
+    'taxonomy'   => 'category',
+    'hide_empty' => true,
+    'exclude'    => [1],
+    'orderby'    => 'term_id',
+    'order'      => 'ASC'    
+));
 
-                <div class="submenu-container">
-                    <div class="submenu submenu--first-level">
-                        <ul>
+if (!empty($terms) && !is_wp_error($terms)) :
 
-                            <?php
-                            $posts = get_posts(array(
-                                'post_type' => $post_type,
-                                'posts_per_page' => -1,
-                                'orderby' => 'menu_order',
-                                'order' => 'ASC'
-                            ));
+    foreach ($terms as $term) :
 
-                            foreach ($posts as $post) :
-                            ?>
+        $term_link = get_term_link($term);
+?>
+        <li class="featured has-submenu">
+            <a href="<?php echo esc_url($term_link); ?>">
+                <?php echo esc_html($term->name); ?>
+            </a>
+
+            <div class="submenu-container">
+                <div class="submenu submenu--first-level">
+                    <ul>
+
+                        <?php
+                        $query = new WP_Query(array(
+                            'post_type'      => 'post',
+                            'posts_per_page' => -1,
+                            'post_status'    => 'publish',
+                            'cat'            => $term->term_id,
+                            'orderby'        => 'menu_order',
+                            'order'          => 'ASC'
+                        ));
+
+                        if ($query->have_posts()) :
+                            while ($query->have_posts()) : $query->the_post();
+                        ?>
                                 <li>
-                                    <a href="<?php echo get_permalink($post->ID); ?>">
-                                        <?php echo esc_html($post->post_title); ?>
+                                    <a href="<?php the_permalink(); ?>">
+                                        <?php the_title(); ?>
                                     </a>
                                 </li>
-                            <?php 
-                            endforeach; 
+                        <?php
+                            endwhile;
                             wp_reset_postdata();
-                            ?>
+                        else:
+                        ?>
+                            <li>No posts found</li>
+                        <?php endif; ?>
 
-                        </ul>
-                    </div>
+                    </ul>
                 </div>
-            </li>
-        <?php endforeach; ?>
+            </div>
+        </li>
 
+<?php
+    endforeach;
 
-			 <?php
-        wp_nav_menu(array(
-            'theme_location' => 'primary',
-            'container'      => false,
-            'items_wrap'     => '%3$s',
-            'walker'         => new Truffles_Walker_Nav_Menu()
-        ));
-        ?>
-        </ul>
+endif;
+?>
+
+<?php
+wp_nav_menu(array(
+    'theme_location' => 'primary',
+    'container'      => false,
+    'items_wrap'     => '%3$s',
+    'walker'         => new Truffles_Walker_Nav_Menu()
+));
+?>
+
+</ul>
     </div> <!-- .main-navigation__left-column -->
 
     <aside class="main-navigation__right-column">
@@ -173,7 +199,7 @@ $phone     = get_theme_mod('phone_number');
 			</p>
         </div>
         <div class="main-navigation__right-column__cta flex flex-col">
-            <a class="btn" href="<?php echo esc_url(home_url('/contact-us/')); ?>">Schedule a Consultation</a>
+            <a class="btn" href="<?php echo esc_url(home_url('/contact/')); ?>">Schedule a Consultation</a>
             <a class="btn btn--outline" href="<?php echo esc_url(home_url('/locations/')); ?>">Our Locations</a>
         </div>
     </aside><!-- .main-navigation__right-column -->

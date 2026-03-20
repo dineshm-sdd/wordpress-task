@@ -1,7 +1,18 @@
 <?php get_header(); ?>
 
-<?php while (have_posts()):
-    the_post(); ?>
+<?php if (have_posts()): while (have_posts()):
+    the_post(); 
+    $is_elementor = class_exists('\Elementor\Plugin') 
+            && \Elementor\Plugin::$instance->db->is_built_with_elementor(get_the_ID());
+?>
+
+<?php if ($is_elementor): ?>
+
+        <!-- Elementor Full Content -->
+        <?php the_content(); ?>
+
+    <?php else: ?>
+        
     <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
         <section class="post-hero pt-40 pb-24 bg-truffle-black text-white text-center relative overflow-hidden">
             <div class="container mx-auto px-6 relative z-10">
@@ -42,6 +53,38 @@
             </div>
         </div>
     </article>
-<?php endwhile; ?>
+    <?php endif; ?>
+<?php
+        
+endwhile; 
+endif;
+?>
+
+
+<?php
+// Run this OUTSIDE loop but define condition safely
+$is_elementor = class_exists('\Elementor\Plugin') 
+    && is_singular()
+    && \Elementor\Plugin::$instance->db->is_built_with_elementor(get_the_ID());
+
+if (!$is_elementor):
+
+    $fields = theme_front_fields();
+
+    get_template_part(
+        'template-parts/sections/schedule-a-contact',
+        null,
+        [
+            'tagline' => $fields['tagline'] ?? '',
+            'section_heading' => $fields['section_heading'] ?? '',
+            'section_bg' => $fields['section_bg'] ?? '',
+            'link' => $fields['link'] ?? [],
+        ]
+    );
+
+    get_template_part('template-parts/sections/locations');
+
+endif;
+?>
 
 <?php get_footer(); ?>

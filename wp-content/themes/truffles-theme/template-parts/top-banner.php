@@ -1,9 +1,9 @@
 <?php
-$eyebrow = truffles_get_field('hero_eyebrow');
-$title = truffles_get_field('hero_title') ?: get_the_title();
-$bg = truffles_get_field('hero_bg');
-$bg_mobile = truffles_get_field('hero_bg_mobile');
-$video = truffles_get_field('hero_video');
+$eyebrow = theme_get_field('hero_eyebrow');
+$title = theme_get_field('hero_title') ?: get_the_title();
+$bg = theme_get_field('hero_bg');
+$bg_mobile = theme_get_field('hero_bg_mobile');
+$video = theme_get_field('hero_video');
 ?>
 
 <?php if ($bg): ?>

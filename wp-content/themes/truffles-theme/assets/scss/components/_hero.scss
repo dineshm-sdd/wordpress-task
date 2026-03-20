@@ -1,88 +1,265 @@
 @use '../abstracts' as *;
+@use '../utilities/media' as mq;
 
 /* =========================
    HERO COMPONENT
 ========================= */
 
 .hero {
-  position: relative;
-  width: 100%;
-  height: $hero-height-desktop;
-  overflow: hidden;
-  text-align: center;
-  color: var(--c-white);
-
-  @media (max-width: 768px) {
-    height: $hero-height-mobile;
-  }
-
-  /* Background Image */
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--bg-image) center top / cover no-repeat;
-    background-attachment: fixed; /* CSS Parallax effect */
-    will-change: transform;
-    z-index: 1;
-  }
-
-  /* Overlay */
-  &--overlay::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(var(--c-white), $hero-overlay-opacity);
-    z-index: 2;
-  }
-
-  /* Container */
-  &__container {
-    position: relative;
-    z-index: 5;
-    display: grid;
-    height: 100%;
-    align-items: center;
-    padding: 6rem 2rem;
-    max-width: $container-width;
-    margin-inline: auto;
-  }
-
-  /* Eyebrow */
-  &__eyebrow {
-    font-size: 1.6rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-  }
-
-  /* Heading */
-  h1 {
-    font-family: $f-secondary;
-    font-weight: 400;
-    margin-bottom: 1rem;
-
-    /* Improved fluid scaling */
-    font-size: clamp(3.2rem, 2rem + 2vw, 4.4rem);
-    line-height: 1.2;
-  }
-
-  /* Description */
-  p {
-    font-family: $f-primary;
-    font-size: 1.6rem;
-    font-weight: 300;
-    max-width: 600px;
-    margin-inline: auto;
-  }
-
-  /* Video Background */
-  video {
-    position: absolute;
-    inset: 0;
+    --hero-height: 84vh;
+    --container-ptb: 10em;
+    --text-color: var(--c-white);
+    --overlay-opacity: 0.3;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
-  }
+    height: var(--hero-height);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+
+    @include mq.below(sm) {
+        --hero-height: 66vh;
+        --container-ptb: 3em;
+    }
+
+    // bg image - added to pseudo element so we can animate it - see &--animation modifier below 
+    &::before {
+        content: '';
+        display: block;
+        background: var(--bg-image) center top no-repeat; // see template-parts/blocks/hero/index.php
+        background-size: cover;
+        height: 100%;
+        width: 100%;    
+        position: absolute;
+        z-index: 1;
+
+        @include mq.below(sm) {
+            background-image: var(--bg-image-mobile);
+        }
+    }
+
+    &__container {
+        display: grid;
+        grid-template-columns: 1fr;
+        padding-top:  var(--container-ptb);
+        padding-bottom:  var(--container-ptb);        
+        height: var(--hero-height);
+        position: relative;
+        z-index: 10;
+
+        &__content {
+            align-self: center;
+        }
+    }
+
+    &__eyebrow {
+        color: var(--text-color);
+        font-size: 1.6rem;
+        font-weight: 400;
+        margin-bottom: 10px;
+    }
+
+    h1 {
+        text-align: unset;
+        color: var(--text-color);
+        margin-bottom: 0;
+    }
+
+    p {
+        font-size: 1.6rem;
+        color: var(--text-color);
+
+        &:last-of-type {
+            margin-bottom: unset;
+        }
+    }
+
+    &--overlay {
+        position: relative;
+        
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, var(--overlay-opacity));
+            z-index: 2;
+        }
+
+        .container {
+            position: relative;
+            z-index: 5;
+        }
+    }
+
+    &--animation {
+        &::before {
+            animation: heroBGAnimation 1.8s cubic-bezier(.34,.615,.4,.985);
+            transition-delay: 0.1s;
+        
+            @keyframes heroBGAnimation {
+                0% {
+                    opacity: 0.1;
+                    transform: scale(1.2);
+                }
+                100% {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            }
+        }
+    }
+
+    &--home {
+        --hero-height: 100vh;
+        height: var(--hero-height);
+        height: 100svh;
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .container {
+            height: 100%;
+            @include mq.below(sm) {
+                padding-bottom: 10rem;
+            }
+            .hero__container__content {
+                align-self: flex-end;
+            }
+        }
+    }
+
+    &--slider {
+        .hero__slider {
+            --hero-height: 100vh;
+            height: var(--hero-height);
+            height: 100svh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 0;
+
+            img {
+                --hero-height: 100vh;
+                height: var(--hero-height);
+                height: 100svh;
+                width: 100%;
+                object-fit: cover;
+            }
+
+            .splide__slide.is-active {
+                img {
+                    animation: heroBGAnimation 1.8s cubic-bezier(.34,.615,.4,.985);
+                    transition-delay: 0.1s;
+                    @keyframes heroBGAnimation {
+                        0% {
+                            opacity: 0.1;
+                            transform: scale(1.2);
+                        }
+                        100% {
+                            opacity: 1;
+                            transform: scale(1);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    &--none {
+        --hero-height: auto;
+        --text-color: var(--c-black);
+        --container-ptb: 16em;
+        @include mq.below(sm) {
+            --container-ptb: 10em;
+        }
+
+        .container {
+            height: auto;
+            padding-bottom: 0;
+            h1 {
+                margin-bottom: 20px;
+            }
+        }
+        
+        .hero__cta-btns {
+            display: none;
+        }
+
+        p {
+            --text-color: var(--c-black);
+            max-width: 716px;
+            margin-left: auto;
+            margin-right: auto;
+
+            &.subtitle {
+                color: var(--c-black);
+                margin-bottom: 20px;
+            }
+        }
+    }
+
+    .breadcrumbs {
+        ol {
+            list-style-type: none;
+            margin: 0 0 3rem;
+
+            li {
+                color: var(--text-color);
+                display: inline-block;
+                font-size: 1.8rem;
+                font-weight: 600;
+
+                &::after {
+                    content: "|";
+                    padding-left: 1rem;
+                    padding-right: 1rem;
+                }
+
+                &:last-of-type {
+                    &::after {
+                        content: "";
+                        padding: 0;
+                    }
+                }
+
+                a {
+                    color: var(--text-color);
+                    font-weight: 600;
+                    font-size: 1.8rem;
+
+                    &:hover {
+                        color: var(--c-accent);
+                    }
+                }
+            }
+        }
+    }
+
+    video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 0;
+    }
 }
+
+// .page-id- {
+
+//     .hero__container__content {
+//         align-self: center;
+//         align-self: end;
+//     }
+
+// }
+
+

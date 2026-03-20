@@ -2,20 +2,20 @@
 
 $fields = $args ?: [];
 
-$about_eyebrow = $fields['about_eyebrow'] ?? truffles_get_field('about_eyebrow') ?: '';
-$heading = $fields['about_heading'] ?? truffles_get_field('about_heading') ?: '';
-$left_image = $fields['about_left_image'] ?? truffles_get_field('about_left_image') ?: '';
-$desc = $fields['about_description'] ?? truffles_get_field('about_description') ?: '';
-$desc2 = $fields['about_description_2'] ?? truffles_get_field('about_description_2') ?: '';
-$logo = $fields['herscan_logo'] ?? truffles_get_field('herscan_logo') ?: '';
-$btn_text = $fields['button_text'] ?? truffles_get_field('button_text') ?: '';
-$btn_link = $fields['about_button_link'] ?? truffles_get_field('about_button_link') ?: '';
+$about_eyebrow = $fields['about_eyebrow'] ?? theme_get_field('about_eyebrow') ?: '';
+$heading = $fields['about_heading'] ?? theme_get_field('about_heading') ?: '';
+$left_image = $fields['about_left_image'] ?? theme_get_field('about_left_image') ?: '';
+$desc = $fields['about_description'] ?? theme_get_field('about_description') ?: '';
+$desc2 = $fields['about_description_2'] ?? theme_get_field('about_description_2') ?: '';
+$logo = $fields['herscan_logo'] ?? theme_get_field('herscan_logo') ?: '';
+$btn_text = $fields['button_text'] ?? theme_get_field('button_text') ?: '';
+$btn_link = $fields['about_button_link'] ?? theme_get_field('about_button_link') ?: '';
 
 // Fallback for button text if using ACF Link field
 if (!$btn_text && is_array($btn_link) && !empty($btn_link['title'])) {
     $btn_text = $btn_link['title'];
 }
-$right_image = $fields['about_right_image'] ?? truffles_get_field('about_right_image') ?: '';
+$right_image = $fields['about_right_image'] ?? theme_get_field('about_right_image') ?: '';
 
 // Helper to get image URL whether ACF returns array or string
 $get_img_url = function ($img) {

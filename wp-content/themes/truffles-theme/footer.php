@@ -37,36 +37,26 @@ $phone     = get_theme_mod('phone_number');
                         <?php endif; ?>	
 
                         <p class="phone-ext">
-                            <span>
-                                <a href="https://www.trufflesaesthetics.com/locations/fayetteville/">
-                                    Fayetteville
-                                </a>
-                                 - Ext 1
-                                </span>
-                            <span>
-                                <a href="https://www.trufflesaesthetics.com/locations/alpharetta/">
-                                    Alpharetta
-                                </a> 
-                                - Ext 4
-                            </span>
-                            <span>
-                                <a href="https://www.trufflesaesthetics.com/locations/buckhead/">
-                                    Buckhead
-                                </a> 
-                                - Ext 2
-                            </span>
-                            <span>
-                                <a href="https://www.trufflesaesthetics.com/locations/mcdonough/">
-                                    McDonough
-                                </a> 
-                                - Ext 3
-                            </span>
-                            <span>
-                                <a href="https://www.trufflesaesthetics.com/locations/newnan/">
-                                    Newnan
-                                </a>
-                                - Ext 5
-                            </span>
+                            <?php
+                                $query = new WP_Query([
+                                    'post_type' => 'location',
+                                    'posts_per_page' => -1
+                                ]);
+
+                                if ($query->have_posts()):
+                                ?>
+                                
+                                <?php while ($query->have_posts()): $query->the_post(); ?>
+                                    <span>
+                                        <a href="<?php the_field('map_link'); ?>" target="_blank">
+                                            <?php the_title(); ?>
+                                        </a>
+                                    </span>
+                                <?php endwhile; ?>
+                                <?php
+                                wp_reset_postdata();
+                                endif;
+                            ?>
                         </p>
                 </div>
                 

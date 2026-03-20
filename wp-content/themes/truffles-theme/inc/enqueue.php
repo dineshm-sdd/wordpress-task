@@ -18,7 +18,7 @@ function truffles_enqueue_assets() {
         '1.0'
     );
 
-     // Main CSS
+    // Main CSS
     wp_enqueue_style(
         'truffles-main-style',
         get_template_directory_uri() . '/assets/css/main.css',
@@ -26,26 +26,16 @@ function truffles_enqueue_assets() {
         '1.0'
     );
 
-    // Main JS
+    // jQuery (CDN)
+    wp_deregister_script('jquery');
+
     wp_enqueue_script(
-        'truffles-main-js',
-        get_template_directory_uri() . '/assets/js/main.js',
-        array(),
-        '1.0',
+        'jquery',
+        'https://code.jquery.com/jquery-3.7.1.min.js',
+        [],
+        null,
         true
     );
 }
 
 add_action('wp_enqueue_scripts', 'truffles_enqueue_assets');
-
-
-/* Make main.js work with ES6 imports */
-add_filter('script_loader_tag', function ($tag, $handle) {
-
-    if ($handle === 'truffles-main-js') {
-        return str_replace('<script ', '<script type="module" ', $tag);
-    }
-
-    return $tag;
-
-}, 10, 2);

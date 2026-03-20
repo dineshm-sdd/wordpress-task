@@ -764,3 +764,428 @@ img:is([sizes="auto" i], [sizes^="auto," i]) {
       }
     }
 }
+
+
+.instagram-feed {
+    overflow: hidden;
+    .container {
+        @include mq.below(lg) {
+            grid-template-columns: 1fr;
+        }
+        h2 {
+            font-size: clamp(3.8rem,8vw,11rem);
+            color: var(--c-white);
+            margin-bottom: 50px;
+            @include mq.below(md) {
+                margin-bottom: 30px;
+            }
+        }
+        .eyebrow {
+            text-align: right;
+            padding-right: 0;
+            margin-bottom: -10px;
+            @include mq.below(sm) {
+                margin-bottom: 10px;
+                text-align: left;
+            }
+        }
+        .text {
+            max-width: 480px;
+        }
+    }
+
+    &__left {
+        padding-left: 12rem;
+        z-index: 10;
+        @include mq.below(sm) {
+            padding-left: 0!important;
+        }
+        @include mq.below(md) {
+            padding-left: 10rem;
+            max-width: 580px;
+        }
+        @include mq.above(md) {
+            padding-left: 20rem;
+            max-width: 650px;
+        }
+        @include mq.above(lg) {
+            padding-left: 12rem;
+            max-width: inherit;
+        }
+    }
+    &__right {
+        height: 100%;
+        z-index: 1;
+        @include mq.below(sm) {
+            margin-top: 6rem!important;
+            padding-bottom: 0!important;
+        }
+        @include mq.below(md) {
+            margin-top: 14rem;
+            padding-bottom: 5rem;
+        }
+        @include mq.above(md) {
+            margin-top: 10rem;
+            margin-bottom: -15rem;
+        }
+        @include mq.above(lg) {
+            margin-top: 0;
+        }
+    }
+
+    &__grid {
+        position: relative;
+        height: 100%;
+        @include mq.below(sm) {
+            max-width: 330px!important;
+            min-height: 360px!important;
+        }
+        @include mq.below(md) {
+            width: 100%;
+            max-width: 600px;
+            min-height: 650px;
+            margin: 0 auto;
+        }
+        @include mq.above(md) {
+            width: 100%;
+            max-width: 600px;
+            min-height: 650px;
+            margin: 0 auto;
+        }
+        @include mq.above(lg) {
+            width: auto;
+            max-width: inherit;
+            min-height: inherit;
+            margin: 0;
+        }
+
+        img {
+            width: 100%;
+            transition: .3s ease-in-out;
+        }
+
+        a {
+            position: absolute!important;
+            &:hover {
+                img {
+                    transform: scale(1.1);
+                }
+            }
+            &:nth-child(1) {
+                top: 50%;
+                left: 0;
+                @include mq.below(lg) {
+                    top: 24%;
+                    left: -1rem;
+                }
+                img {
+                    opacity: .5;
+                    max-width: 220px;
+                    @include mq.below(sm) {
+                        max-width: 130px;
+                    }
+                }
+            }
+            &:nth-child(2) {
+                top: 86%;
+                left: 5rem;
+                z-index: 10;
+                @include mq.below(lg) {
+                    top: 48%;
+                    left: 2rem;
+                }
+                img {
+                    max-width: 150px;
+                    @include mq.below(sm) {
+                        max-width: 90px;
+                    }
+                }
+            }
+            &:nth-child(3) {
+                top: 0;
+                right: 11rem;
+                z-index: 10;
+                @include mq.below(lg) {
+                    top: 1%;
+                    right: 2rem;
+                }
+                img {
+                    max-width: 340px;
+                    @include mq.below(sm) {
+                        max-width: 180px;
+                    }
+                }
+            }
+            &:nth-child(4) {
+                top: 108%;
+                right: 6rem;
+                z-index: 12;
+                @include mq.below(md) {
+                    top: 65%!important;
+                    right: 0!important;
+                }
+                @include mq.below(lg) {
+                    top: 78%;
+                    right: -3rem;
+                }
+                img {
+                    max-width: 190px;
+                    @include mq.below(sm) {
+                        max-width: 110px;
+                    }
+                }
+            }
+            &:nth-child(5) {
+                top: -16%;
+                right: 2rem;
+                @include mq.below(lg) {
+                    top: -12%;
+                    right: -1rem;
+                }
+                img {
+                    opacity: .5;
+                    max-width: 130px;
+                    @include mq.below(sm) {
+                        max-width: 80px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+.locations {
+    padding-top: 8rem;
+    padding-bottom: 9rem;
+    .container {
+        grid-template-columns: repeat(5, 1fr);
+        display: grid;
+        gap: 2em;
+        text-align: center;
+        padding: 0 3rem;
+        @include mq.below(md) {
+            grid-template-columns: 1fr;
+        }
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+        }
+        p {
+            margin-bottom: 0;
+        }
+    }
+    &__box {
+        align-self: center;
+        order: 0; // default
+
+            &:nth-of-type(1) {
+            order: 3;
+            }
+            &:nth-of-type(2) {
+            order: 1;
+            }
+            &:nth-of-type(3) {
+            order: 2;
+            }
+            &:nth-of-type(4) {
+            order: 4;
+            }
+            &:nth-of-type(5) {
+            order: 5;
+            }
+    }
+}
+
+
+
+.schedule-consultation {
+  background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center top;
+    --text-color: var(--c-light);
+    box-shadow: inset 0 0 0 100vh rgba(0, 0, 0, 0.5);
+    margin-top: 16rem;
+    padding-top: 50rem;
+    padding-bottom: 34rem;
+    text-align: center;
+    h2 {
+        a {
+            transition: .3s ease-in-out;
+            &:hover {
+                color: var(--c-tan)!important;
+            }
+        }
+    }
+    &--default {
+
+        @include mq.below(md) {
+            padding-top: 28rem!important;
+            padding-bottom: 28rem!important;
+        }
+        @include mq.below(sm) {
+            padding-bottom: 14rem!important;
+        }
+        .container {
+            position: relative;
+        }
+        .eyebrow {
+            margin-bottom: 0;
+        }
+        h2 {
+            font-size: clamp(3rem, 8vw, 10rem);
+            margin-bottom: 0;
+            line-height: 1.7;
+            position: absolute;
+            top: -2rem;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--c-light);
+            @include mq.below(md) {
+                font-size: clamp(3rem,11vw,10rem);
+                line-height: 2;
+                top: -1rem;
+            }
+        }
+        a{
+          color: var(--c-light);
+        }
+    }
+
+    &--custom {
+        .eyebrow {
+            margin-bottom: 0;
+        }
+        h2 {
+            color: var(--c-white);
+        }
+        .cta-button {
+            margin-bottom: 0;
+            a {
+                line-height: 0;
+            }
+        }
+    }
+}
+
+
+
+.join-club {
+    position: relative;
+    overflow: hidden;
+    padding-top: 12rem;
+
+    .container {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 1em;
+        //padding-left: 10rem;
+        //padding-right: 13rem;
+        //margin-top: 8rem;
+        @include mq.below(md) {
+            grid-template-columns: 1fr;
+            //margin-top: 2rem;
+            //padding: 0!important;
+        }
+        @include mq.below(lg) {
+            //padding-left: 5rem;
+            //padding-right: 4rem;
+        }
+        //@include mq.above(md) {
+        //    grid-template-columns: 1fr 1fr 2fr;
+        //}
+        @include mq.above(xl) {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+    }
+
+    h2 {
+        margin-bottom: 20px;
+    }
+
+    &__left {
+        margin-top: 10rem;
+        margin-left: auto;
+        order: 2;
+        @include mq.below(sm) {
+            margin-top: -60%!important;
+        }
+        @include mq.below(md) {
+            margin-top: -50%;
+            margin-left: 0;
+            width: 50%;
+            order: 3;
+        }
+        @include mq.above(xl) {
+            margin-top: 10rem;
+            margin-left: auto;
+            margin-right: 0;
+        }
+        img {
+            @include mq.below(sm) {
+                max-width: 360px;
+                margin-top: -204px!important;
+            }
+            @include mq.below(md) {
+                width: 100%;
+                padding-right: 0;
+                margin-top: -216px;
+            }
+        }
+    }
+    &__right {
+        margin-left: 0;
+        order: 3;
+        z-index: 10;
+        position: relative;
+        @include mq.below(md) {
+            margin-top: 0;
+            margin-left: auto;
+            margin-right: 0;
+            width: 50%;
+            order: 2;
+        }
+        img {
+            &.card {
+                margin-top: -14rem;
+                margin-left: -18rem;
+                max-width: 360px;
+                @include mq.below(sm) {
+                    margin-top: -3rem!important;
+                    margin-left: -12rem!important;
+                    max-width: 260px!important;
+                }
+                @include mq.below(md) {
+                    margin-top: -18rem;
+                    margin-left: -17rem;
+                }
+            }
+            &.right {
+                @include mq.below(sm) {
+                    max-width: 360px;
+                }
+                @include mq.below(md) {
+                    width: 100%;
+                    padding-left: 1rem;
+                }
+            }
+        }
+    }
+    &__content {
+        margin-top: 18rem;
+        margin-right: 6rem;
+        padding-left: 2rem;
+        order: 1;
+        @include mq.below(md) {
+            margin-top: 0;
+            margin-right: 0
+        }
+        @include mq.below(lg) {
+            padding-left: 0;
+        }
+
+    }
+}
