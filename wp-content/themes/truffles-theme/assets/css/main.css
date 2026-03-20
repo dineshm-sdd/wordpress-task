@@ -3663,6 +3663,33 @@ img:is([sizes=auto i], [sizes^="auto," i]) {
   }
 }
 
+.sitemap-category ul {
+  list-style-type: disc;
+  margin-left: 1.25rem;
+}
+.sitemap-category ul li::marker {
+  color: #c5a059;
+  content: "";
+}
+.sitemap-category ul li a {
+  color: rgba(90, 96, 102, 0.8);
+  display: inline-block;
+  font-size: 1.6rem;
+  line-height: 1.5;
+  transition: color 0.3s ease;
+}
+.sitemap-category ul li a:hover {
+  color: #c5a059;
+}
+
+.sitemap-category ul .page_item_has_children > ul {
+  margin-left: 1.5rem;
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
 /* Theme Name: Truffles Aesthetics */
 .btn {
   display: inline-block;

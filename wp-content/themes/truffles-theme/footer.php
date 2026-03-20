@@ -112,7 +112,7 @@ $phone     = get_theme_mod('phone_number');
                     
                 </div>
                 <div class="credits animate fade-up delay-6">
-                    <a href="/sitemap/">
+                    <a href="<?php echo esc_url(home_url('/sitemap/')); ?>">
                         Sitemap
                     </a>
                 </div>
