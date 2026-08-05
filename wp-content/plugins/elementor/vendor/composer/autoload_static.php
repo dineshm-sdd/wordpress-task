@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit13b99171e74feadb72c79ef073fb43ee
+class ComposerStaticInitac5529de4a1ef5266428d05d467296aa
 {
     public static $files = array (
         '9db71c6726821ac61284818089584d23' => __DIR__ . '/..' . '/elementor/wp-one-package/runner.php',
@@ -230,9 +230,9 @@ class ComposerStaticInit13b99171e74feadb72c79ef073fb43ee
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit13b99171e74feadb72c79ef073fb43ee::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit13b99171e74feadb72c79ef073fb43ee::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit13b99171e74feadb72c79ef073fb43ee::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitac5529de4a1ef5266428d05d467296aa::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitac5529de4a1ef5266428d05d467296aa::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitac5529de4a1ef5266428d05d467296aa::$classMap;
 
         }, null, ClassLoader::class);
     }
